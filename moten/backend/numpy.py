@@ -34,13 +34,38 @@ arctan2 = np.arctan2
 mod = np.mod
 
 # Array creation
-zeros = np.zeros
-zeros_like = np.zeros_like
-asarray = np.asarray
-arange = np.arange
-linspace = np.linspace
-meshgrid = np.meshgrid
 array = np.array
+
+
+def zeros(shape, dtype=float, device=None):
+    """Return a new array filled with zeros (``device`` ignored on CPU)."""
+    return np.zeros(shape, dtype=dtype)
+
+
+def zeros_like(array, dtype=None, shape=None):
+    """Return an array of zeros with the same shape and type as input."""
+    return np.zeros_like(array, dtype=dtype, shape=shape)
+
+
+def asarray(x, dtype=None, device=None):
+    """Convert input to a NumPy ndarray (``device`` ignored on CPU)."""
+    return np.asarray(x, dtype=dtype)
+
+
+def arange(*args, dtype=None, device=None, **kwargs):
+    """Return evenly spaced values within a given interval."""
+    return np.arange(*args, dtype=dtype, **kwargs)
+
+
+def linspace(start, stop, num, endpoint=True, dtype=None, device=None):
+    """Return evenly spaced numbers over a specified interval."""
+    return np.linspace(
+        start, stop, num, endpoint=endpoint,
+        dtype=float if dtype is None else dtype,
+    )
+
+
+meshgrid = np.meshgrid
 
 # Array operations
 prod = np.prod
@@ -52,6 +77,7 @@ concatenate = np.concatenate
 stack = np.stack
 matmul = np.matmul
 diag = np.diag
+where = np.where
 
 
 def column_stack(arrays):
@@ -71,8 +97,8 @@ def eigh(matrix):
     return np.linalg.eigh(matrix)
 
 
-def ascontiguousarray(x, dtype=None):
-    """Return a contiguous array in memory."""
+def ascontiguousarray(x, dtype=None, device=None):
+    """Return a contiguous array in memory (``device`` ignored on CPU)."""
     return np.ascontiguousarray(x, dtype=dtype)
 
 
@@ -81,7 +107,7 @@ def flip(x, axis=-1):
     return np.flip(x, axis=axis)
 
 
-def synchronize():
+def synchronize(device=None):
     """Synchronize asynchronous device execution (no-op on CPU)."""
     pass
 
@@ -109,8 +135,10 @@ def correlate1d_valid(padded_signals, kernels):
     """
     n_padded, n_signals = padded_signals.shape
     n_kernels, kernel_width = kernels.shape
-    n_valid = n_padded - kernel_width + 1
+    if kernel_width == 0:
+        return np.zeros((n_padded, n_kernels, n_signals), dtype=padded_signals.dtype)
 
+    n_valid = n_padded - kernel_width + 1
     if n_valid <= 0 or n_signals == 0 or n_kernels == 0:
         return np.zeros((max(n_valid, 0), n_kernels, n_signals),
                         dtype=padded_signals.dtype)
@@ -154,8 +182,10 @@ def correlate1d_paired_valid(padded_signals, kernels):
     """
     n_padded, n_pairs = padded_signals.shape
     _, kernel_width = kernels.shape
-    n_valid = n_padded - kernel_width + 1
+    if kernel_width == 0:
+        return np.zeros((n_padded, n_pairs), dtype=padded_signals.dtype)
 
+    n_valid = n_padded - kernel_width + 1
     if n_valid <= 0 or n_pairs == 0:
         return np.zeros((max(n_valid, 0), n_pairs), dtype=padded_signals.dtype)
 

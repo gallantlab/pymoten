@@ -51,22 +51,40 @@ def stack(arrays, axis=0):
     return torch.stack(arrays, dim=axis)
 
 
+def where(condition, x, y):
+    """Select elements from ``x`` or ``y`` depending on ``condition``."""
+    return torch.where(condition, x, y)
+
+
 def _resolve_torch_dtype(dtype, default=torch.float64):
-    """Convert a string, numpy dtype, or torch dtype to a torch dtype."""
+    """Convert a string, numpy/python dtype, or torch dtype to a torch dtype."""
     if dtype is None:
         return default
     dtype_str = _dtype_to_str(dtype)
     return getattr(torch, dtype_str)
 
 
+def _sanitize_negative_strides(x):
+    """Copy NumPy-like inputs with negative strides so torch.as_tensor succeeds."""
+    strides = getattr(x, 'strides', None)
+    if isinstance(strides, tuple) and any(s < 0 for s in strides):
+        import numpy as np
+        return np.ascontiguousarray(x)
+    return x
+
+
 def zeros(shape, dtype='float64', device='cpu'):
     if isinstance(shape, int):
         shape = (shape, )
+    if device is None:
+        device = 'cpu'
     dtype = _resolve_torch_dtype(dtype, default=torch.float64)
     return torch.zeros(shape, dtype=dtype, device=device)
 
 
 def zeros_like(array, dtype=None, shape=None):
+    if not isinstance(array, torch.Tensor):
+        array = asarray(array)
     dtype = _resolve_torch_dtype(dtype, default=None)
     if shape is not None:
         return torch.zeros(shape, dtype=dtype or array.dtype,
@@ -75,6 +93,7 @@ def zeros_like(array, dtype=None, shape=None):
 
 
 def asarray(x, dtype=None, device='cpu'):
+    x = _sanitize_negative_strides(x)
     if dtype is None:
         if isinstance(x, torch.Tensor):
             dtype = x.dtype
@@ -82,8 +101,8 @@ def asarray(x, dtype=None, device='cpu'):
             dtype = x.dtype.name
     if dtype is not None:
         dtype = _resolve_torch_dtype(dtype)
-    if device is None and isinstance(x, torch.Tensor):
-        device = x.device
+    if device is None:
+        device = x.device if isinstance(x, torch.Tensor) else 'cpu'
     try:
         return torch.as_tensor(x, dtype=dtype, device=device)
     except TypeError as exc:
@@ -100,29 +119,35 @@ def asarray(x, dtype=None, device='cpu'):
         return torch.as_tensor(arr, dtype=dtype, device=device)
 
 
-def ascontiguousarray(x, dtype=None):
+def ascontiguousarray(x, dtype=None, device=None):
     """Return a contiguous tensor on the backend device."""
-    return asarray(x, dtype=dtype).contiguous()
+    return asarray(x, dtype=dtype, device='cpu' if device is None else device).contiguous()
 
 
 def array(x, dtype=None):
     return asarray(x, dtype=dtype)
 
 
-def arange(*args, dtype=None, **kwargs):
+def arange(*args, dtype=None, device='cpu', **kwargs):
+    if device is None:
+        device = 'cpu'
     dtype = _resolve_torch_dtype(dtype, default=None)
-    return torch.arange(*args, dtype=dtype, **kwargs)
+    return torch.arange(*args, dtype=dtype, device=device, **kwargs)
 
 
-def linspace(start, stop, num, endpoint=True, dtype=torch.float64):
+def linspace(start, stop, num, endpoint=True, dtype=torch.float64, device='cpu'):
+    if device is None:
+        device = 'cpu'
     dtype = _resolve_torch_dtype(dtype, default=torch.float64)
+    if num == 0:
+        return torch.empty((0,), dtype=dtype, device=device)
     if endpoint:
-        return torch.linspace(start, stop, num, dtype=dtype)
+        return torch.linspace(start, stop, num, dtype=dtype, device=device)
     else:
         # torch.linspace always includes endpoint
         # Replicate numpy endpoint=False behavior
         step = (stop - start) / num
-        return torch.linspace(start, stop - step, num, dtype=dtype)
+        return torch.linspace(start, stop - step, num, dtype=dtype, device=device)
 
 
 def meshgrid(*tensors, indexing='xy'):
@@ -188,7 +213,7 @@ def eigh(matrix):
     return torch.linalg.eigh(matrix)
 
 
-def synchronize():
+def synchronize(device=None):
     """Synchronize asynchronous device execution (no-op on CPU)."""
     pass
 
@@ -217,8 +242,14 @@ def correlate1d_valid(padded_signals, kernels):
     """
     n_padded, n_signals = padded_signals.shape
     n_kernels, kernel_width = kernels.shape
-    n_valid = n_padded - kernel_width + 1
+    if kernel_width == 0:
+        return torch.zeros(
+            (n_padded, n_kernels, n_signals),
+            dtype=padded_signals.dtype,
+            device=padded_signals.device,
+        )
 
+    n_valid = n_padded - kernel_width + 1
     if n_valid <= 0 or n_signals == 0 or n_kernels == 0:
         return torch.zeros(
             (max(n_valid, 0), n_kernels, n_signals),
@@ -271,8 +302,14 @@ def correlate1d_paired_valid(padded_signals, kernels):
     """
     n_padded, n_pairs = padded_signals.shape
     _, kernel_width = kernels.shape
-    n_valid = n_padded - kernel_width + 1
+    if kernel_width == 0:
+        return torch.zeros(
+            (n_padded, n_pairs),
+            dtype=padded_signals.dtype,
+            device=padded_signals.device,
+        )
 
+    n_valid = n_padded - kernel_width + 1
     if n_valid <= 0 or n_pairs == 0:
         return torch.zeros(
             (max(n_valid, 0), n_pairs),

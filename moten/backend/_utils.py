@@ -6,6 +6,8 @@ import importlib
 import types
 import warnings
 
+import numpy as np
+
 ALL_BACKENDS = [
     "numpy",
     "torch",
@@ -188,22 +190,19 @@ def benchmark(backend=None, nimages=100, vdim=96, hdim=128, stimulus_fps=24):
 
 
 def _dtype_to_str(dtype):
-    """Cast dtype to string, such as "float32", or "float64"."""
-    if isinstance(dtype, str):
-        return dtype
-    elif hasattr(dtype, "name"):  # works for numpy dtype instances
-        return dtype.name
-    elif isinstance(dtype, type) and getattr(dtype, "__module__", "") == "numpy":
-        # works for numpy scalar types such as np.float64 / np.float32
-        return dtype.__name__
-    elif "torch." in str(dtype):  # works for torch
-        return str(dtype)[6:]
-    elif dtype is None:
+    """Cast dtype to canonical string, such as "float32", or "float64"."""
+    if dtype is None:
         return None
-    elif dtype is bool:
+    if dtype is bool:
         return "bool"
-    else:
-        raise NotImplementedError(
-            f"Cannot convert dtype {dtype!r} (type={type(dtype).__name__}) "
-            f"to string. Supported: str, numpy dtype, torch dtype, None, or bool."
-        )
+    if "torch." in str(dtype):  # works for torch dtypes
+        return str(dtype)[6:]
+    if isinstance(dtype, (str, type, np.dtype)):
+        try:
+            return np.dtype(dtype).name
+        except TypeError:
+            pass
+    raise NotImplementedError(
+        f"Cannot convert dtype {dtype!r} (type={type(dtype).__name__}) "
+        f"to string. Supported: str, numpy/python dtype, torch dtype, None, or bool."
+    )

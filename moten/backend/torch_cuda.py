@@ -5,7 +5,7 @@ To use this backend, call ``moten.backend.set_backend("torch_cuda")``.
 import warnings
 
 from .torch import *  # noqa
-from .torch import _resolve_torch_dtype
+from .torch import _resolve_torch_dtype, _sanitize_negative_strides
 import torch
 
 if not torch.cuda.is_available():
@@ -18,7 +18,8 @@ from ._utils import _dtype_to_str
 name = "torch_cuda"
 
 
-def asarray(x, dtype=None, device="cuda"):
+def asarray(x, dtype=None, device=None):
+    x = _sanitize_negative_strides(x)
     if dtype is None:
         if isinstance(x, torch.Tensor):
             dtype = x.dtype
@@ -27,7 +28,7 @@ def asarray(x, dtype=None, device="cuda"):
     if dtype is not None:
         dtype = _resolve_torch_dtype(dtype)
     if device is None:
-        if isinstance(x, torch.Tensor):
+        if isinstance(x, torch.Tensor) and x.device.type == "cuda":
             device = x.device
         else:
             device = "cuda"
@@ -47,46 +48,63 @@ def asarray(x, dtype=None, device="cuda"):
         return torch.as_tensor(arr, dtype=dtype, device=device)
 
 
-def ascontiguousarray(x, dtype=None):
+def ascontiguousarray(x, dtype=None, device=None):
     """Return a contiguous tensor on the CUDA device."""
-    return asarray(x, dtype=dtype).contiguous()
+    return asarray(x, dtype=dtype, device=device).contiguous()
 
 
 def array(x, dtype=None):
     return asarray(x, dtype=dtype)
 
 
-def zeros(shape, dtype='float64', device="cuda"):
+def zeros(shape, dtype='float64', device=None):
     if isinstance(shape, int):
         shape = (shape, )
+    if device is None:
+        device = "cuda"
     dtype = _resolve_torch_dtype(dtype, default=torch.float64)
     return torch.zeros(shape, dtype=dtype, device=device)
 
 
 def zeros_like(array, dtype=None, shape=None):
+    if not isinstance(array, torch.Tensor):
+        array = asarray(array)
     dtype = _resolve_torch_dtype(dtype, default=None)
-    device = array.device if hasattr(array, 'device') else 'cuda'
     if shape is not None:
-        return torch.zeros(shape, dtype=dtype or array.dtype, device=device)
+        return torch.zeros(shape, dtype=dtype or array.dtype, device=array.device)
     return torch.zeros_like(array, dtype=dtype)
 
 
-def linspace(start, stop, num, endpoint=True, dtype=torch.float64):
+def linspace(start, stop, num, endpoint=True, dtype=torch.float64, device=None):
+    if device is None:
+        device = "cuda"
     dtype = _resolve_torch_dtype(dtype, default=torch.float64)
+    if num == 0:
+        return torch.empty((0,), dtype=dtype, device=device)
     if endpoint:
-        return torch.linspace(start, stop, num, dtype=dtype, device="cuda")
+        return torch.linspace(start, stop, num, dtype=dtype, device=device)
     else:
         step = (stop - start) / num
-        return torch.linspace(start, stop - step, num, dtype=dtype, device="cuda")
+        return torch.linspace(start, stop - step, num, dtype=dtype, device=device)
 
 
-def arange(*args, dtype=None, **kwargs):
+def arange(*args, dtype=None, device=None, **kwargs):
+    if device is None:
+        device = "cuda"
     dtype = _resolve_torch_dtype(dtype, default=None)
-    return torch.arange(*args, dtype=dtype, device="cuda", **kwargs)
+    return torch.arange(*args, dtype=dtype, device=device, **kwargs)
 
 
 def meshgrid(*tensors, indexing='xy'):
     return torch.meshgrid(*tensors, indexing=indexing)
+
+
+def prod(x, axis=None):
+    if isinstance(x, (tuple, list)):
+        x = torch.tensor(x, device="cuda")
+    if axis is None:
+        return torch.prod(x)
+    return torch.prod(x, dim=axis)
 
 
 def mod(x, y):
@@ -107,6 +125,6 @@ def to_numpy(array):
     return array
 
 
-def synchronize():
+def synchronize(device=None):
     """Synchronize pending CUDA kernels."""
-    torch.cuda.synchronize()
+    torch.cuda.synchronize(device=device)

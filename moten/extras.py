@@ -110,7 +110,7 @@ def pixbypix_covariance_from_frames_generator(data_generator,
 
 
 class StimulusTotalMotionEnergy(object):
-    '''Compute the principal components of the total motion energy.
+    r'''Compute the principal components of the total motion energy.
 
     Total motion energy is defined as the squared difference
     between the previous and current frame. The pixel-by-pixel
