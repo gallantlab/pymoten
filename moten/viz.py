@@ -103,13 +103,33 @@ def plot_3dgabor_array(gabor_video,
     return ani
 
 
-def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None, 
-        marker_scale=2000, line_scale=1, lw_dict=None, 
-        ax=None, figsize=None, is_overlay=False,
-        bg_col=(.11, .11, .11), bg_alpha=0.1, 
-        groups=None, combine_ori_fn=np.max, 
-        tf_to_show=None, sf_to_show=None):
-    '''Display short lines at location/orientation/scale of Gabor wavelet channels 
+def _combine_opposite_orientations(values, oris, oris_big, combine_ori_fn):
+    '''Combine values for filters with opposite motion directions (180 deg apart).'''
+    if np.any(oris_big):
+        frac_gt_180 = np.mean(oris_big)
+        if not np.isclose(frac_gt_180, 0.5):
+            raise ValueError(
+                'Assumptions not met! Half of orientations are not 180 + other half!'
+            )
+        o1 = oris[~oris_big]
+        o2 = oris[oris_big]
+        if not np.allclose(o1 + 180, o2):
+            raise ValueError(
+                'Assumptions not met! Orientations >= 180 do not match '
+                'orientations < 180 + 180!'
+            )
+        combined_data = np.vstack([values[oris_big], values[~oris_big]])
+        return combine_ori_fn(combined_data, axis=0)
+    return values.copy()
+
+
+def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
+                      marker_scale=2000, line_scale=1, lw_dict=None,
+                      ax=None, figsize=None, is_overlay=False,
+                      bg_col=(.11, .11, .11), bg_alpha=0.1,
+                      groups=None, combine_ori_fn=np.max,
+                      tf_to_show=None, sf_to_show=None):
+    '''Display short lines at location/orientation/scale of Gabor wavelet channels.
 
     A simplified visualization of Gabor motion energy features. Each color represents
     a different temporal frequency (originally, r = 0 hz, g = 2 hz, b = 4 hz). For
@@ -118,73 +138,82 @@ def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
     Parameters
     ----------
     feature_values : 1D array
-        One value for each Gabor wavelet channel to plot
+        One value for each Gabor wavelet channel to plot.
     params : dict
         Parameters used to compute the motion energy features;
-        easiest to use `pyramid.parameters` used to compute features
-    vmin : scalar
-        Minimum value for color mapping. If both vmin and vmax
-        are None, defaults to -max(abs(feature_values))
-    vmax : scalar
-        Maximum value for color mapping. If both vmin and vmax
-        are None, defaults to +max(abs(feature_values))
-    cmap : string or matplotlib colormap
-        colormap (for plots of single temporal frequencies only)
-    marker_scale : scalar
-        Scaling from values for size of dots
-    line_scale : scalar
-        Scaling from values for size of lines
-    lw_dict : dict
-        dict of widths for lines of each spatial frequency. 
+        easiest to use ``pyramid.parameters`` used to compute features.
+    vmin : scalar, optional
+        Minimum value for color mapping. If None, defaults to
+        ``-max(abs(feature_values))``.
+    vmax : scalar, optional
+        Maximum value for color mapping. If None, defaults to
+        ``+max(abs(feature_values))``.
+    cmap : str or matplotlib.colors.Colormap, optional
+        Colormap (for plots of single temporal frequencies only).
+    marker_scale : scalar, optional
+        Scaling from spatial envelope for size of dots (sf=0 filters).
+    line_scale : scalar, optional
+        Scaling from spatial envelope for length of lines.
+    lw_dict : dict, optional
+        Dict mapping each spatial frequency to line width.
         Defaults to thicker lines for lower spatial frequencies,
         but results of defaults are not optimal for all plot sizes.
-    ax : axis
-        Axis into which to plot. If None, new figure + axis
-        are created
-    figsize : tuple
-        figure size passed to matplotlib figure creation
-    is_overlay : bool
-        whether plot is meant as an overlay for an image or movie 
+    ax : matplotlib.axes.Axes, optional
+        Axis into which to plot. If None, new figure and axis are created.
+    figsize : tuple, optional
+        Figure size passed to matplotlib figure creation.
+    is_overlay : bool, optional
+        Whether plot is meant as an overlay for an image or movie
         frame (if True, background options are applied, i.e.
-        background is mostly transparent)
-    bg_col : tuple
-        background color
-    bg_alpha : scalar
-        background alpha for overlay plots
-    groups : list of matplotlib groups
-        used for animations. If passed in, function updates colors 
-        in a list of matplotlib artists rather than creating new lines
-    combine_ori_fn : function
-        function to use to combine values for values that would occupy
-        exactly the same line (i.e. motion in exactly opposite directions)
-        There is no good value for this; having to combine these is a 
-        shortcoming of this plotting method.
-    tf_to_show : scalar
-        value for which temporal frequency to show, if only one temporal
+        background is mostly transparent).
+    bg_col : tuple, optional
+        Background color.
+    bg_alpha : scalar, optional
+        Background alpha for overlay plots.
+    groups : list of matplotlib artists, optional
+        Used for animations. If passed in, function updates colors
+        in a list of matplotlib artists rather than creating new lines.
+    combine_ori_fn : callable, optional
+        Function to combine values that would occupy the same line
+        (i.e. motion in opposite directions, 180 degrees apart).
+    tf_to_show : scalar, optional
+        Value for which temporal frequency to show, if only one temporal
         frequency is desired. Must match one of the temporal frequencies
         of the filters.
-    sf_to_show : scalar
-        same as tf_to_show, but for spatial frequencies. Both of these
+    sf_to_show : scalar, optional
+        Same as ``tf_to_show``, but for spatial frequencies. Both of these
         selection criteria can be applied simultaneously to show
-        e.g. only values of high spatial and temporal frequency Gabors
+        e.g. only values of high spatial and temporal frequency Gabors.
+
+    Returns
+    -------
+    groups : list of matplotlib artists
+        List of matplotlib ``PathCollection`` and ``LineCollection`` artists
+        created (or updated) for each spatial frequency.
 
     Notes
     -----
-    As they are currently computed, Gabor wavelets are not normalized by different scales and spatial
-    frequencies. This means that large / low-frequency Gabor wavelets computed from an image generally
-    have much larger values than small / low-frequency Gabor wavelets. Thus, for purposes of visualizing
-    Gabor wavelets of different scales computed for the same image, it is currently a good idea to 
-    normalize the values in different channels in some way. For example, you can take the Z score across 
-    time and clip outliers (say, > 4.5)
-
-
+    As they are currently computed, Gabor wavelets are not normalized across
+    different scales and spatial frequencies. This means that large /
+    low-frequency Gabor wavelets computed from an image generally have much
+    larger values than small / high-frequency Gabor wavelets. Thus, for
+    purposes of visualizing Gabor wavelets of different scales computed for
+    the same image, it is currently a good idea to normalize the values in
+    different channels in some way. For example, you can take the Z score
+    across time and clip outliers (say, > 4.5).
     '''
-    import six
     import matplotlib.pyplot as plt
-    from matplotlib import cm, colors, animation
+    from matplotlib import colors
     from matplotlib.collections import LineCollection
 
     # Handle inputs
+    feature_values = np.asarray(feature_values)
+    if feature_values.ndim != 1 or len(feature_values) != len(params['centerh']):
+        raise ValueError(
+            f'feature_values must be a 1D array of length {len(params["centerh"])}, '
+            f'got shape {feature_values.shape}.'
+        )
+
     gmax = np.max(np.abs(feature_values))
     update = groups is not None
     if not update:
@@ -195,29 +224,33 @@ def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
         vmax = gmax
     # Set colors of displayed lines
     cnorm = colors.Normalize(vmin=vmin, vmax=vmax, clip=True)
-    gnorm = cnorm(feature_values)
-    if isinstance(cmap, six.string_types):
-        cmap = cm.get_cmap(cmap)
-    # cols = cnorm(gnorm)
+    gnorm = np.asarray(cnorm(feature_values), dtype=float)
+    if isinstance(cmap, str):
+        cmap = plt.get_cmap(cmap)
     # Simpler parameters
-    xs = params['centerh'] # / params['aspect_ratio'] # Seems sketch
+    xs = params['centerh']
     ys = params['centerv']
     tfs = params['temporal_freq']
     sfs = params['spatial_freq']
     oris = params['direction']
-    # `spatial_envelope` parameter is the std. dev. of the Gabor;
+    # `spatial_env` parameter is the std. dev. of the Gabor;
     # thus, a good radius for the lines to be drawn here.
     radii = params['spatial_env'] * line_scale
     # Define marker size for sf=0 (Gaussians)
-    mksz = params['spatial_env'] * marker_scale    
+    mksz = params['spatial_env'] * marker_scale
     height = 1.0
     width = params['aspect_ratio'][0]
     # Optionally cull some values
-    to_keep = np.ones(xs.shape) > 0
+    to_keep = np.ones(xs.shape, dtype=bool)
     if sf_to_show is not None:
         to_keep = to_keep & np.isclose(sfs, sf_to_show)
     if tf_to_show is not None:
         to_keep = to_keep & np.isclose(tfs, tf_to_show)
+    if not np.any(to_keep):
+        raise ValueError(
+            f'No filters match selection (sf_to_show={sf_to_show}, '
+            f'tf_to_show={tf_to_show}).'
+        )
     gnorm = gnorm[to_keep]
     xs = xs[to_keep]
     ys = ys[to_keep]
@@ -229,80 +262,67 @@ def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
     # Define locations for lines
     xa = radii * np.sin(np.radians(oris))
     ya = radii * np.cos(np.radians(oris))
-    # Define line segments
+    # Define line segments of shape (n_filters, 2, 2)
     X = np.array([xs + xa, xs - xa])
     Y = 1 - np.array([ys + ya, ys - ya])
-    edges = np.array([[(X.T[i, 0], Y.T[i, 0]), (X.T[i, 1], Y.T[i, 1])] for i in range(np.max(X.shape))])
+    edges = np.stack(
+        [np.stack([X[0], Y[0]], axis=-1), np.stack([X[1], Y[1]], axis=-1)],
+        axis=1,
+    )
     # Prep plot
     if ax is None:
         fig = plt.figure(figsize=figsize)
         ax = plt.gca()
         ax.set_position((0, 0, 1, 1))
-        show_fig = True
     else:
         fig = ax.get_figure()
-        show_fig = False
     # Get indices to select specific temporal or spatial frequency Gabors
     u_tfs = np.unique(tfs)
     if len(u_tfs) > 3:
-        raise ValueError(('Cannot plot more than 3 temporal frequencies in the same plot. \n'
-                          'You can use `tf_to_show` to plot each individaully.'))
+        raise ValueError(
+            'Cannot plot more than 3 temporal frequencies in the same plot.\n'
+            'You can use `tf_to_show` to plot each individually.'
+        )
     u_sfs = np.unique(sfs)
     # Get linewidths for spatial frequencies
     if lw_dict is None:
         max_lw = 16
         min_lw = 2
-        u_sfs = np.unique(sfs)
         lw_ = np.linspace(max_lw, min_lw, len(u_sfs))
-        # Other options for mapping spatial freq. to line width:
-        # or: lw_ = np.logspace(1, 3, len(sfs), base=2)
-        # or: lw_ = np.unique(sfs)**-1 / np.max(np.unique(sfs)**-1)*6.
-        lw_dict = dict((sf, lw) for sf, lw in zip(u_sfs, lw_))
-    lws = np.zeros(xs.shape) # Nans?
+        lw_dict = dict(zip(u_sfs, lw_))
+    lws = np.zeros(xs.shape)
     for sf in u_sfs:
-        if sf==0:
+        if sf == 0:
             continue
-        jj = sfs == sf
+        jj = np.isclose(sfs, sf)
         lws[jj] = lw_dict[sf]
 
     oris_big = oris > 179.9
 
     for j, sf in enumerate(u_sfs):
         sfi = np.isclose(sfs, sf)
-        # Deal with opposite orientations (directions of motion, if present)
-        # These lines (maybe, implicilty?) assume they will be combined somehow 
-        # rather than dealt with separately.
         tfis = [np.isclose(tfs, tf) for tf in u_tfs]
-        ns = [np.sum(sfi & tfi) for tfi in tfis]
-        n = np.min(ns)
+        # Unique line/dot locations (orientations < 180 deg) for this spatial frequency
+        jj = sfi & tfis[0] & (~oris_big)
+        n = int(np.sum(jj))
         if (len(u_tfs) == 1) and (cmap is not None):
             # Only one temporal frequency, color map it
-            cols = cmap(gnorm[sfi])
+            mask = sfi & tfis[0]
+            to_plot = _combine_opposite_orientations(
+                gnorm[mask], oris[mask], oris_big[mask], combine_ori_fn
+            )
+            cols = cmap(to_plot)
         else:
-            # Attempt to map multiple tfs to R, G, B colors
+            # Map temporal frequencies to R, G, B colors
             cols = np.zeros((n, 4))
-            for itf, tf in enumerate(u_tfs):
-                tfi = np.isclose(tfs, tf)
-                if np.any(oris_big[sfi & tfi]):
-                    frac_gt_180 = np.mean(oris_big[sfi & tfi])
-                    if not frac_gt_180 == 0.5:
-                        raise ValueError('Assumptions not met! half of orientations are not 180 + other half!')
-                    to_plot = gnorm[sfi & tfi].copy()
-                    # Test that oris match up
-                    o1 = oris[sfi & tfi][~oris_big[sfi & tfi]]
-                    o2 = oris[sfi & tfi][oris_big[sfi & tfi]]
-                    assert np.allclose(o1 + 180, o2)
-                    combined_data = np.vstack([to_plot[oris_big[sfi & tfi]],
-                                               to_plot[~oris_big[sfi & tfi]]])
-                    # Redefine to_plot to be some function of other orientations
-                    to_plot = combine_ori_fn(combined_data, axis=0)
-                else:
-                    to_plot = gnorm[sfi & tfi].copy()
+            for itf, tfi in enumerate(tfis):
+                mask = sfi & tfi
+                to_plot = _combine_opposite_orientations(
+                    gnorm[mask], oris[mask], oris_big[mask], combine_ori_fn
+                )
                 cols[:, itf] = to_plot
-            # Alpha channel
-            cols[:, 3] = np.abs(cols[:, :2] - 0.5).max(axis=1) * 2
-        tfi = tfis[np.argmin(ns)]
-        jj = sfi & tfi
+            # Alpha channel based on deviation from 0.5 across active TF channels
+            cols[:, 3] = np.abs(cols[:, :len(u_tfs)] - 0.5).max(axis=1) * 2
         if sf == 0:
             if update:
                 groups[j].set_color(cols)
@@ -315,7 +335,7 @@ def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
             else:
                 LC = LineCollection(edges[jj], colors=cols, linewidth=lws[jj])
                 groups.append(LC)
-                ax.add_collection(LC)    
+                ax.add_collection(LC)
     # Final Setup
     plt.setp(ax, aspect='equal', xlim=(0, width), ylim=(0, height),
              xticks=(), yticks=())
@@ -326,34 +346,59 @@ def plot_moten_values(feature_values, params, vmin=None, vmax=None, cmap=None,
     plt.setp(ax.patch, **pdict)
     return groups
 
+
 def plot_moten_value_movie(images, feature_values, params, figsize=(5, 5), **kwargs):
-    """Make a colorized animation of motion energy features
+    """Make a colorized animation of motion energy features overlaid on a stimulus.
 
     Parameters
     ----------
     images : array
-        stack of images, (time, vdim, hdim, [c]), in a format that can be 
-        displayed by plt.imshow()
+        Stack of images, ``(time, vdim, hdim)`` or ``(time, vdim, hdim, c)``,
+        in a format that can be displayed by ``plt.imshow()``.
     feature_values : array
-        (time x features) array of motion energy feature values
+        ``(time, features)`` array of motion energy feature values.
     params : dict
-        dictionary of parameters used to compute the motion energy features
-    figsize : tuple
-        Size of figure
+        Dictionary of parameters used to compute the motion energy features
+        (e.g. ``pyramid.parameters``).
+    figsize : tuple, optional
+        Size of figure in inches.
 
     Other Parameters
     ----------------
-    kwargs are passed to `plot_moten_values()`. Note it is often
-    necessary to set vmin and vmax for consistent plotting of values
-    across time.
-    
+    **kwargs
+        Additional keyword arguments passed to :func:`plot_moten_values`.
+        If ``vmin`` and/or ``vmax`` are not specified, they default to
+        ``±max(abs(feature_values))`` computed across all frames for
+        consistent color scaling across time.
+
+    Returns
+    -------
+    anim : matplotlib.animation.FuncAnimation
+        Animation object that can be saved (e.g. ``anim.save('out.mp4')``)
+        or rendered in a notebook (e.g. ``HTML(anim.to_html5_video())``).
+
     Notes
     -----
     Good tutorial, fancy extras: https://alexgude.com/blog/matplotlib-blitting-supernova/
     """
     import matplotlib.pyplot as plt
-    from matplotlib import cm, colors, animation
+    from matplotlib import animation
     from functools import partial
+
+    images = np.asarray(images)
+    feature_values = np.asarray(feature_values)
+    if images.shape[0] != feature_values.shape[0]:
+        raise ValueError(
+            f'Number of frames in images ({images.shape[0]}) does not match '
+            f'feature_values ({feature_values.shape[0]}).'
+        )
+
+    plot_kwargs = dict(kwargs)
+    if 'vmin' not in plot_kwargs or 'vmax' not in plot_kwargs:
+        gmax = np.max(np.abs(feature_values))
+        plot_kwargs.setdefault('vmin', -gmax)
+        plot_kwargs.setdefault('vmax', gmax)
+
     # First set up the figure, the axis, and the plot element we want to animate
     fig, ax = plt.subplots(figsize=figsize)
     # Shape
@@ -364,35 +409,40 @@ def plot_moten_value_movie(images, feature_values, params, figsize=(5, 5), **kwa
     if np.ndim(images) == 3:
         n_frames, y, x = images.shape
         im_shape = (y, x)
-        imkw=dict(cmap='gray')
+        imkw = dict(cmap='gray', vmin=np.min(images), vmax=np.max(images))
     else:
         n_frames, y, x, c = images.shape
-        im_shape = (y, x, c) 
+        im_shape = (y, x, c)
         imkw = {}
     im = ax.imshow(images[0], extent=extent, **imkw)
-    grps = plot_moten_values(feature_values[0], params, ax=ax, 
-                is_overlay=True, **kwargs)
+    grps = plot_moten_values(feature_values[0], params, ax=ax,
+                             is_overlay=True, **plot_kwargs)
     artists = (im, *grps)
     plt.close(fig.number)
+
     # initialization function: plot the background of each frame
-    def init_func(fig, ax, artists):
-        _ = plot_moten_values(np.zeros_like(feature_values[0]), params, 
-            ax=ax, is_overlay=True, groups=artists[1:], **kwargs)
-        im.set_array(np.zeros(im_shape))
-        return artists 
+    def init_func(artists):
+        _ = plot_moten_values(np.zeros_like(feature_values[0]), params,
+                              ax=ax, is_overlay=True, groups=artists[1:],
+                              **plot_kwargs)
+        artists[0].set_array(np.zeros(im_shape))
+        return artists
+
     # animation function. This is called sequentially
     def update_func(i, artists, feature_values):
-        _ = plot_moten_values(feature_values[i], params, 
-            ax=ax, is_overlay=True, groups=artists[1:], **kwargs)
+        _ = plot_moten_values(feature_values[i], params,
+                              ax=ax, is_overlay=True, groups=artists[1:],
+                              **plot_kwargs)
         artists[0].set_array(images[i])
         return artists
-    init = partial(init_func, fig=fig, ax=ax, artists=artists)
+
+    init = partial(init_func, artists=artists)
     update = partial(update_func, artists=artists, feature_values=feature_values)
     # call the animator. blit=True means only re-draw the parts that have changed.
-    anim = animation.FuncAnimation(fig, 
-                func=update, 
-                init_func=init,
-                frames=n_frames, 
-                interval=interval, 
-                blit=True)
+    anim = animation.FuncAnimation(fig,
+                                   func=update,
+                                   init_func=init,
+                                   frames=n_frames,
+                                   interval=interval,
+                                   blit=True)
     return anim
