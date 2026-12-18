@@ -26,6 +26,7 @@ sin = np.sin
 cos = np.cos
 exp = np.exp
 sqrt = np.sqrt
+hypot = np.hypot
 log = np.log
 abs = np.abs
 real = np.real
@@ -68,3 +69,108 @@ def eigh(matrix):
     if _has_scipy:
         return scipy_linalg.eigh(matrix)
     return np.linalg.eigh(matrix)
+
+
+def ascontiguousarray(x, dtype=None):
+    """Return a contiguous array in memory."""
+    return np.ascontiguousarray(x, dtype=dtype)
+
+
+def flip(x, axis=-1):
+    """Reverse the order of elements along the given axis."""
+    return np.flip(x, axis=axis)
+
+
+def synchronize():
+    """Synchronize asynchronous device execution (no-op on CPU)."""
+    pass
+
+
+# Target ~4 MB (512K float64 elements) per sliding-window chunk to stay
+# cache-resident without allocating large temporary im2col buffers.
+_CORR_CHUNK_ELEMENTS = 512 * 1024
+
+
+def correlate1d_valid(padded_signals, kernels):
+    """Compute valid 1-D cross-correlation between signals and kernels.
+
+    Parameters
+    ----------
+    padded_signals : ndarray of shape (n_padded, n_signals)
+        Input time series with ``n_padded = n_valid + kernel_width - 1``.
+    kernels : ndarray of shape (n_kernels, kernel_width)
+        Temporal correlation kernels.
+
+    Returns
+    -------
+    output : ndarray of shape (n_valid, n_kernels, n_signals)
+        Cross-correlation values where
+        ``output[t, k, s] = sum_j padded_signals[t + j, s] * kernels[k, j]``.
+    """
+    n_padded, n_signals = padded_signals.shape
+    n_kernels, kernel_width = kernels.shape
+    n_valid = n_padded - kernel_width + 1
+
+    if n_valid <= 0 or n_signals == 0 or n_kernels == 0:
+        return np.zeros((max(n_valid, 0), n_kernels, n_signals),
+                        dtype=padded_signals.dtype)
+
+    if kernel_width == 1:
+        kernels_0 = np.asarray(kernels[:, 0], dtype=padded_signals.dtype)
+        return padded_signals[:, None, :] * kernels_0[None, :, None]
+
+    kernels_t = np.ascontiguousarray(kernels.T, dtype=padded_signals.dtype)
+    output = np.empty((n_valid, n_kernels, n_signals), dtype=padded_signals.dtype)
+    chunk_frames = max(1, _CORR_CHUNK_ELEMENTS // max(n_signals * kernel_width, 1))
+
+    for start in range(0, n_valid, chunk_frames):
+        end = min(start + chunk_frames, n_valid)
+        chunk_len = end - start
+        sub = padded_signals[start:end + kernel_width - 1]
+        # sliding_window_view over axis=0 gives shape (chunk_len, n_signals, kernel_width)
+        windows = np.lib.stride_tricks.sliding_window_view(sub, kernel_width, axis=0)
+        windows_2d = np.ascontiguousarray(windows).reshape(chunk_len * n_signals, kernel_width)
+        corr = (windows_2d @ kernels_t).reshape(chunk_len, n_signals, n_kernels)
+        output[start:end] = corr.swapaxes(1, 2)
+
+    return output
+
+
+def correlate1d_paired_valid(padded_signals, kernels):
+    """Compute elementwise valid 1-D cross-correlation for paired signals/kernels.
+
+    Parameters
+    ----------
+    padded_signals : ndarray of shape (n_padded, n_pairs)
+        Input time series with ``n_padded = n_valid + kernel_width - 1``.
+    kernels : ndarray of shape (n_pairs, kernel_width)
+        One temporal kernel per signal column.
+
+    Returns
+    -------
+    output : ndarray of shape (n_valid, n_pairs)
+        Cross-correlation values where
+        ``output[t, m] = sum_j padded_signals[t + j, m] * kernels[m, j]``.
+    """
+    n_padded, n_pairs = padded_signals.shape
+    _, kernel_width = kernels.shape
+    n_valid = n_padded - kernel_width + 1
+
+    if n_valid <= 0 or n_pairs == 0:
+        return np.zeros((max(n_valid, 0), n_pairs), dtype=padded_signals.dtype)
+
+    if kernel_width == 1:
+        kernels_0 = np.asarray(kernels[:, 0], dtype=padded_signals.dtype)
+        return padded_signals * kernels_0[None, :]
+
+    kernels = np.asarray(kernels, dtype=padded_signals.dtype)
+    output = np.empty((n_valid, n_pairs), dtype=padded_signals.dtype)
+    chunk_frames = max(1, _CORR_CHUNK_ELEMENTS // max(n_pairs * kernel_width, 1))
+
+    for start in range(0, n_valid, chunk_frames):
+        end = min(start + chunk_frames, n_valid)
+        sub = padded_signals[start:end + kernel_width - 1]
+        windows = np.lib.stride_tricks.sliding_window_view(sub, kernel_width, axis=0)
+        output[start:end] = np.einsum('lmt,mt->lm', windows, kernels)
+
+    return output

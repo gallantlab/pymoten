@@ -31,7 +31,7 @@ def sqrt_sum_squares(x,y):
     '''Computes :math:`(x^2 + y^2)^{1/2}`
     '''
     backend = get_backend()
-    return backend.sqrt(x**2 + y**2)
+    return backend.hypot(x, y)
 
 def pointwise_square(data):
     '''Computes :math:`x^2`

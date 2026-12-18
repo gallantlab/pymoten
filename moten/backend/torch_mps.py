@@ -12,6 +12,7 @@ import torch
 
 from ._utils import _dtype_to_str
 from .torch import *  # noqa
+from .torch import _resolve_torch_dtype
 
 if not torch.backends.mps.is_available():
     raise RuntimeError("PyTorch with MPS is not available.")
@@ -49,7 +50,7 @@ def asarray(x, dtype=None, device="mps"):
     if dtype is not None:
         dtype = _dtype_to_str(dtype)
         dtype = _check_dtype_torch_mps(dtype)
-        dtype = getattr(torch, dtype)
+        dtype = _resolve_torch_dtype(dtype)
     if device is None:
         if isinstance(x, torch.Tensor):
             device = x.device
@@ -71,6 +72,11 @@ def asarray(x, dtype=None, device="mps"):
         return torch.as_tensor(arr, dtype=dtype, device=device)
 
 
+def ascontiguousarray(x, dtype=None):
+    """Return a contiguous tensor on the MPS device."""
+    return asarray(x, dtype=dtype).contiguous()
+
+
 def array(x, dtype=None):
     return asarray(x, dtype=dtype)
 
@@ -78,16 +84,15 @@ def array(x, dtype=None):
 def zeros(shape, dtype='float32', device="mps"):
     if isinstance(shape, int):
         shape = (shape, )
-    if isinstance(dtype, str):
-        dtype = _check_dtype_torch_mps(dtype)
-        dtype = getattr(torch, dtype)
+    dtype = _check_dtype_torch_mps(dtype)
+    dtype = _resolve_torch_dtype(dtype, default=torch.float32)
     return torch.zeros(shape, dtype=dtype, device=device)
 
 
 def zeros_like(array, dtype=None, shape=None):
-    if dtype is not None and isinstance(dtype, str):
+    if dtype is not None:
         dtype = _check_dtype_torch_mps(dtype)
-        dtype = getattr(torch, dtype)
+        dtype = _resolve_torch_dtype(dtype, default=None)
     device = array.device if hasattr(array, 'device') else 'mps'
     if shape is not None:
         return torch.zeros(shape, dtype=dtype or array.dtype, device=device)
@@ -95,6 +100,8 @@ def zeros_like(array, dtype=None, shape=None):
 
 
 def linspace(start, stop, num, endpoint=True, dtype=torch.float32):
+    dtype = _check_dtype_torch_mps(dtype)
+    dtype = _resolve_torch_dtype(dtype, default=torch.float32)
     if endpoint:
         return torch.linspace(start, stop, num, dtype=dtype, device="mps")
     else:
@@ -103,6 +110,9 @@ def linspace(start, stop, num, endpoint=True, dtype=torch.float32):
 
 
 def arange(*args, dtype=torch.float32, **kwargs):
+    if dtype is not None:
+        dtype = _check_dtype_torch_mps(dtype)
+        dtype = _resolve_torch_dtype(dtype, default=torch.float32)
     return torch.arange(*args, dtype=dtype, device="mps", **kwargs)
 
 
@@ -133,3 +143,8 @@ def eigh(matrix):
     input_device = matrix.device
     eigenvalues, eigenvectors = torch.linalg.eigh(matrix.cpu())
     return eigenvalues.to(device=input_device), eigenvectors.to(device=input_device)
+
+
+def synchronize():
+    """Synchronize pending MPS commands."""
+    torch.mps.synchronize()

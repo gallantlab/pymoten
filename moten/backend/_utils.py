@@ -14,6 +14,8 @@ ALL_BACKENDS = [
 ]
 
 CURRENT_BACKEND = "numpy"
+_CURRENT_BACKEND_NAME = None
+_CURRENT_BACKEND_MODULE = None
 
 
 def set_backend(backend, on_error="raise"):
@@ -33,7 +35,7 @@ def set_backend(backend, on_error="raise"):
     module : python module
         Module of the backend.
     """
-    global CURRENT_BACKEND
+    global CURRENT_BACKEND, _CURRENT_BACKEND_NAME, _CURRENT_BACKEND_MODULE
 
     try:
         if isinstance(backend, types.ModuleType):
@@ -44,6 +46,8 @@ def set_backend(backend, on_error="raise"):
 
         module = importlib.import_module(__package__ + "." + backend)
         CURRENT_BACKEND = backend
+        _CURRENT_BACKEND_NAME = backend
+        _CURRENT_BACKEND_MODULE = module
 
         if backend == "torch_mps":
             warnings.warn(
@@ -73,8 +77,13 @@ def get_backend():
     module : python module
         Module of the backend.
     """
-    module = importlib.import_module(__package__ + "." + CURRENT_BACKEND)
-    return module
+    global _CURRENT_BACKEND_NAME, _CURRENT_BACKEND_MODULE
+    if _CURRENT_BACKEND_MODULE is None or _CURRENT_BACKEND_NAME != CURRENT_BACKEND:
+        _CURRENT_BACKEND_MODULE = importlib.import_module(
+            __package__ + "." + CURRENT_BACKEND
+        )
+        _CURRENT_BACKEND_NAME = CURRENT_BACKEND
+    return _CURRENT_BACKEND_MODULE
 
 
 def benchmark(backend=None, nimages=100, vdim=96, hdim=128, stimulus_fps=24):
@@ -150,15 +159,18 @@ def benchmark(backend=None, nimages=100, vdim=96, hdim=128, stimulus_fps=24):
             # Warm-up run (important for GPU backends)
             pyramid.project_stimulus(stimulus, dtype='float32')
             pyramid.project_stimulus_batched(stimulus, dtype='float32')
+            backend_mod.synchronize()
 
             # Timed run -- original (per-filter)
             start = time.perf_counter()
             pyramid.project_stimulus(stimulus, dtype='float32')
+            backend_mod.synchronize()
             duration = time.perf_counter() - start
 
             # Timed run -- batched
             start = time.perf_counter()
             pyramid.project_stimulus_batched(stimulus, dtype='float32')
+            backend_mod.synchronize()
             duration_batched = time.perf_counter() - start
 
             results[backend_name] = {
@@ -179,8 +191,11 @@ def _dtype_to_str(dtype):
     """Cast dtype to string, such as "float32", or "float64"."""
     if isinstance(dtype, str):
         return dtype
-    elif hasattr(dtype, "name"):  # works for numpy
+    elif hasattr(dtype, "name"):  # works for numpy dtype instances
         return dtype.name
+    elif isinstance(dtype, type) and getattr(dtype, "__module__", "") == "numpy":
+        # works for numpy scalar types such as np.float64 / np.float32
+        return dtype.__name__
     elif "torch." in str(dtype):  # works for torch
         return str(dtype)[6:]
     elif dtype is None:

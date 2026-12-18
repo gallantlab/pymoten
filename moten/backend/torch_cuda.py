@@ -5,6 +5,7 @@ To use this backend, call ``moten.backend.set_backend("torch_cuda")``.
 import warnings
 
 from .torch import *  # noqa
+from .torch import _resolve_torch_dtype
 import torch
 
 if not torch.cuda.is_available():
@@ -24,8 +25,7 @@ def asarray(x, dtype=None, device="cuda"):
         elif hasattr(x, 'dtype') and hasattr(x.dtype, 'name'):
             dtype = x.dtype.name
     if dtype is not None:
-        dtype = _dtype_to_str(dtype)
-        dtype = getattr(torch, dtype)
+        dtype = _resolve_torch_dtype(dtype)
     if device is None:
         if isinstance(x, torch.Tensor):
             device = x.device
@@ -47,6 +47,11 @@ def asarray(x, dtype=None, device="cuda"):
         return torch.as_tensor(arr, dtype=dtype, device=device)
 
 
+def ascontiguousarray(x, dtype=None):
+    """Return a contiguous tensor on the CUDA device."""
+    return asarray(x, dtype=dtype).contiguous()
+
+
 def array(x, dtype=None):
     return asarray(x, dtype=dtype)
 
@@ -54,14 +59,12 @@ def array(x, dtype=None):
 def zeros(shape, dtype='float64', device="cuda"):
     if isinstance(shape, int):
         shape = (shape, )
-    if isinstance(dtype, str):
-        dtype = getattr(torch, dtype)
+    dtype = _resolve_torch_dtype(dtype, default=torch.float64)
     return torch.zeros(shape, dtype=dtype, device=device)
 
 
 def zeros_like(array, dtype=None, shape=None):
-    if dtype is not None and isinstance(dtype, str):
-        dtype = getattr(torch, dtype)
+    dtype = _resolve_torch_dtype(dtype, default=None)
     device = array.device if hasattr(array, 'device') else 'cuda'
     if shape is not None:
         return torch.zeros(shape, dtype=dtype or array.dtype, device=device)
@@ -69,6 +72,7 @@ def zeros_like(array, dtype=None, shape=None):
 
 
 def linspace(start, stop, num, endpoint=True, dtype=torch.float64):
+    dtype = _resolve_torch_dtype(dtype, default=torch.float64)
     if endpoint:
         return torch.linspace(start, stop, num, dtype=dtype, device="cuda")
     else:
@@ -77,6 +81,7 @@ def linspace(start, stop, num, endpoint=True, dtype=torch.float64):
 
 
 def arange(*args, dtype=None, **kwargs):
+    dtype = _resolve_torch_dtype(dtype, default=None)
     return torch.arange(*args, dtype=dtype, device="cuda", **kwargs)
 
 
@@ -100,3 +105,8 @@ def to_numpy(array):
     if isinstance(array, torch.Tensor):
         return array.detach().cpu().numpy()
     return array
+
+
+def synchronize():
+    """Synchronize pending CUDA kernels."""
+    torch.cuda.synchronize()
