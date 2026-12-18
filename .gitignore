@@ -84,6 +84,9 @@ target/
 profile_default/
 ipython_config.py
 
+# setuptools-scm generated version file
+moten/_version.py
+
 # pyenv
 .python-version
 
@@ -136,3 +139,9 @@ dmypy.json
 
 # emacs
 *~
+
+# output files
+*.npz
+
+# claude
+.claude/settings.local.json

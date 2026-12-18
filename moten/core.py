@@ -8,10 +8,13 @@
 #  Anwar O. Nunez-Elizalde (Apr, 2020)
 #
 import itertools
+import math
 from PIL import Image
 
 import numpy as np
 
+from moten.backend import get_backend
+from moten.backend._utils import _dtype_to_str
 from moten.utils import (DotDict,
                          iterator_func,
                          log_compress,
@@ -27,7 +30,7 @@ from moten.utils import (DotDict,
 def raw_project_stimulus(stimulus,
                          filters,
                          vhsize=(),
-                         dtype=np.float32):
+                         dtype='float32'):
     '''Obtain responses to the stimuli from all filter quadrature-pairs.
 
     Parameters
@@ -48,16 +51,19 @@ def raw_project_stimulus(stimulus,
         stimulus = stimulus.reshape(stimulus.shape[0], -1)
         vhsize = (vdim, hdim)
 
+    backend = get_backend()
+    stimulus = backend.asarray(stimulus)
+
     # checks for 2D stimuli
     assert stimulus.ndim == 2                             # (nimages, pixels)
     assert isinstance(vhsize, tuple) and len(vhsize) == 2 # (hdim, vdim)
-    assert np.product(vhsize) == stimulus.shape[1]        # hdim*vdim == pixels
+    assert vhsize[0] * vhsize[1] == stimulus.shape[1]    # hdim*vdim == pixels
 
     # Compute responses
     nfilters = len(filters)
     nimages = stimulus.shape[0]
-    sin_responses = np.zeros((nimages, nfilters), dtype=dtype)
-    cos_responses = np.zeros((nimages, nfilters), dtype=dtype)
+    sin_responses = backend.zeros((nimages, nfilters), dtype=dtype)
+    cos_responses = backend.zeros((nimages, nfilters), dtype=dtype)
 
     for gaborid, gabor_parameters in iterator_func(enumerate(filters),
                                                    'project_stimulus',
@@ -80,8 +86,8 @@ def project_stimulus(stimulus,
                      quadrature_combination=sqrt_sum_squares,
                      output_nonlinearity=log_compress,
                      vhsize=(),
-                     dtype=np.float32):
-    '''Compute the motion-energy filter responses to the stimuli.
+                     dtype='float32'):
+    '''Compute the motion energy filter responses to the stimuli.
 
     Parameters
     ----------
@@ -100,15 +106,18 @@ def project_stimulus(stimulus,
         stimulus = stimulus.reshape(stimulus.shape[0], -1)
         vhsize = (vdim, hdim)
 
+    backend = get_backend()
+    stimulus = backend.asarray(stimulus)
+
     # checks for 2D stimuli
     assert stimulus.ndim == 2                             # (nimages, pixels)
     assert isinstance(vhsize, tuple) and len(vhsize) == 2 # (hdim, vdim)
-    assert np.product(vhsize) == stimulus.shape[1]        # hdim*vdim == pixels
+    assert vhsize[0] * vhsize[1] == stimulus.shape[1]    # hdim*vdim == pixels
 
     # Compute responses
     nfilters = len(filters)
     nimages = stimulus.shape[0]
-    filter_responses = np.zeros((nimages, nfilters), dtype=dtype)
+    filter_responses = backend.zeros((nimages, nfilters), dtype=dtype)
     for gaborid, gabor_parameters in iterator_func(enumerate(filters),
                                                    'project_stimulus',
                                                    total=len(filters)):
@@ -124,103 +133,6 @@ def project_stimulus(stimulus,
         filter_responses[:, gaborid] = channel_response
     return filter_responses
 
-
-class StimulusTotalMotionEnergy(object):
-    '''
-    '''
-    def __init__(self,
-                 video_file,
-                 size=None,
-                 nimages=np.inf,
-                 batch_size=100,
-                 output_nonlinearity=pointwise_square,
-                 dtype=np.float32):
-        '''
-        '''
-        self.size = size
-        self.dtype = dtype
-        self.nimages = nimages
-        self.video_file = video_file
-        self.batch_size = batch_size
-        self.output_nonlinearity = output_nonlinearity
-
-    def get_frame_difference_generator(self):
-        '''
-        '''
-        import moten.io
-        generator = moten.io.generate_frame_difference_from_greyvideo(
-            self.video_file, size=self.size, nimages=self.nimages, dtype=self.dtype)
-
-        return generator
-
-    def compute_pixelby_pixel_covariance(self,
-                                         generator=None,
-                                         ):
-        '''
-        '''
-        import moten.utils
-
-        if generator is None:
-            # allow the user to provide their own frame difference generator
-            generator = self.get_frame_difference_generator()
-
-        nframes, xtx = moten.utils.pixbypix_covariance_from_frames_generator(
-            generator, batch_size=self.batch_size,
-            dtype=self.dtype, output_nonlinearity=self.output_nonlinearity)
-        self.covariance_pixbypix = xtx
-        self.covariance_nframes = nframes
-        self.npixels = xtx.shape[0]
-
-    def compute_spatial_pcs(self, npcs=None):
-        '''
-        '''
-        from scipy import linalg
-
-        if npcs is None:
-            npcs = min(self.npixels, self.covariance_nframes) + 1
-
-        # Recall the eigendecomposition
-        # Q L QT = XTX
-        # U,S,Vt = X
-        # Q = V
-        L, Q = linalg.eigh(self.covariance_pixbypix)
-
-        # increasing order
-        L = L[::-1]             # eigenvals (npcs)
-        Q = Q[:, ::-1]          # eigenvecs (npixels, npcs)
-
-        # store: (npixels, npcs)
-        self.decomposition_spatial_pcs = np.asarray(Q[:, :npcs], dtype=self.dtype)
-        self.decomposition_eigenvalues = np.asarray(L, dtype=self.dtype)
-
-    def compute_temporal_pcs(self, generator=None, skip_first=False):
-        '''
-        '''
-        import moten.utils
-
-        if generator is None:
-            # allow the user to provide their own frame difference generator
-            generator = self.get_frame_difference_generator()
-
-        if skip_first:
-            # drop the first frame b/c the difference is with 0's
-            # and so projection is with itself
-            generator.__next__()
-
-        self.decomposition_temporal_pcs = []
-        ## TODO: batch for faster performance
-        for frame_diff in iterator_func(generator,
-                                             'projecting stimuli',
-                                             unit='[frames]'):
-            # flatten and square
-            frame_diff = self.output_nonlinearity(frame_diff.reshape(1, -1))
-            projection = frame_diff @ self.decomposition_spatial_pcs
-            self.decomposition_temporal_pcs.append(projection.squeeze())
-
-        if skip_first is False:
-            # if not skipped, set the first frame to 0s
-            # b/c its difference is not really defined
-            self.decomposition_temporal_pcs[0][:] *= 0
 
 ##############################
 # core functionality
@@ -239,9 +151,9 @@ def mk_3d_gabor(vhsize,
                 temporal_env=0.3,
                 spatial_phase_offset=0.0,
                 ):
-    '''Make a motion-energy filter.
+    '''Make a motion energy filter.
 
-    A motion-energy filter is a 3D gabor with
+    A motion energy filter is a 3D gabor with
     two spatial and one temporal dimension.
     Each dimension is defined by two sine waves which
     differ in phase by 90 degrees. The sine waves are
@@ -249,46 +161,57 @@ def mk_3d_gabor(vhsize,
 
     Parameters
     ----------
-    hvt : array-like, (hdim, vdim, tdim)
-        Defines the 3D field-of-view of the filter
-        `hdim` : horizontal dimension size
-        `vdim` : vertical dimension size
-        `tdim` : temporal dimension size
-    centerh, centerv : float
-        Horizontal and vertical position in space, respectively.
-        The image center is (0.5,0.5) for square aspect ratios
-    direction : float, degrees
-        Direction of spatial motion
-    spatial_freq : float
-        Spatial frequency
-    spatial_env : float
-        Spatial envelope (s.d. of the gaussian)
-    temporal_freq : float
-        Temporal frequency
-    temporal_env : float
-        Temporal envelope (s.d. of gaussian)
-    spatial_phase_offset : float, degrees
-        Phase offset for the spatial sinusoid
+    vhsize : tuple of ints,  (vdim, hdim)
+        Size of the stimulus in pixels (vdim, hdim)
+        `vdim` : vertical dimension
+        `hdim` : horizontal dimension
+    stimulus_fps : scalar, [Hz]
+        Stimulus playback speed in frames per second.
+    centerv : scalar
+        Vertical filter position from top of frame (min=0, max=1.0).
+    centerh : scalar
+        Horizontal filter position from left of frame (min=0, max=aspect_ratio).
+    direction : scalar, [degrees]
+        Direction of filter motion. Degree position corresponds
+        to standard unit-circle coordinates (i.e. 0=right, 180=left).
+    spatial_freq : float, [cycles-per-image]
+        Spatial frequency of the filter.
+    temporal_freq : float, [Hz]
+        Temporal frequency of the filter
+    filter_temporal_width : int
+        Temporal window of the motion energy filter (e.g. 10).
+        Defaults to approximately 0.666[secs] (`floor(stimulus_fps*(2/3))`).
     aspect_ratio : optional, 'auto' or float-like,
         Defaults to stimulus aspect ratio: hdim/vdim
         Useful for preserving the spatial gabors circular even
         when images have non-square aspect ratios. For example,
         a 16:9 image would have `aspect_ratio`=16/9.
 
+    spatial_env : float
+        Spatial envelope (s.d. of the gaussian)
+    temporal_env : float
+        Temporal envelope (s.d. of gaussian)
+    spatial_phase_offset : float, [degrees
+        Phase offset for the spatial sinusoid
+
     Returns
     -------
-    spatial_gabor_sin, spatial_gabor_cos : np.array, (vdim,hdim)
-        Spatial gabor quadrature pair. `spatial_gabor_cos` has
-        a 90 degree phase offset relative to `spatial_gabor_sin`
+    spatial_gabor_sin : 2D np.ndarray, (vdim, hdim)
+    spatial_gabor_cos : 2D np.ndarray, (vdim, hdim)
+        Spatial gabor quadrature pair. ``spatial_gabor_cos`` has
+        a 90 degree phase offset relative to ``spatial_gabor_sin``
 
-    temporal_gabor_sin, temporal_gabor_cos : np.array, (tdim)
-        Temporal gabor quadrature pair. `temporal_gabor_cos` has
-        a 90 degree phase offset relative to `temporal_gabor_sin`
+    temporal_gabor_sin : 1D np.ndarray, (`filter_temporal_width`,)
+    temporal_gabor_cos : 1D np.ndarray, (`filter_temporal_width`,)
+        Temporal gabor quadrature pair. ``temporal_gabor_cos`` has
+        a 90 degree phase offset relative to ``temporal_gabor_sin``
 
     Notes
     -----
     Same method as Nishimoto, et al., 2011.
     '''
+    backend = get_backend()
+
     vdim, hdim = vhsize
     if aspect_ratio == 'auto':
         aspect_ratio = hdim/float(vdim)
@@ -297,38 +220,38 @@ def mk_3d_gabor(vhsize,
         filter_temporal_width = int(stimulus_fps*(2/3.))
 
     # cast filter width to integer frames
-    assert np.allclose(filter_temporal_width, int(filter_temporal_width))
+    assert math.isclose(filter_temporal_width, int(filter_temporal_width))
     filter_temporal_width = int(filter_temporal_width)
 
-    dh = np.linspace(0, aspect_ratio, hdim, endpoint=True)
-    dv = np.linspace(0, 1, vdim, endpoint=True)
-    dt = np.linspace(0, 1, filter_temporal_width, endpoint=False)
+    dh = backend.linspace(0, aspect_ratio, hdim, endpoint=True)
+    dv = backend.linspace(0, 1, vdim, endpoint=True)
+    dt = backend.linspace(0, 1, filter_temporal_width, endpoint=False)
     # AN: Actually, `dt` should include endpoint.
     # Currently, the center of the filter width is +(1./fps)/2.
     # However, this would break backwards compatibility.
     # TODO: Allow for `dt_endpoint` as an argument
     # and set default to False.
 
-    ihs, ivs = np.meshgrid(dh,dv)
+    ihs, ivs = backend.meshgrid(dh, dv)
 
-    fh = -spatial_freq*np.cos(direction/180.*np.pi)*2*np.pi
-    fv = spatial_freq*np.sin(direction/180.*np.pi)*2*np.pi
+    fh = -spatial_freq*backend.cos(backend.asarray(direction/180.*backend.pi))*2*backend.pi
+    fv = spatial_freq*backend.sin(backend.asarray(direction/180.*backend.pi))*2*backend.pi
     # normalize temporal frequency to wavelet size
-    ft = np.real(temporal_freq*(filter_temporal_width/float(stimulus_fps)))*2*np.pi
+    ft = backend.real(backend.asarray(temporal_freq*(filter_temporal_width/float(stimulus_fps))))*2*backend.pi
 
     # spatial filters
-    spatial_gaussian = np.exp(-((ihs - centerh)**2 + (ivs - centerv)**2)/(2*spatial_env**2))
+    spatial_gaussian = backend.exp(-((ihs - centerh)**2 + (ivs - centerv)**2)/(2*spatial_env**2))
 
-    spatial_grating_sin = np.sin((ihs - centerh)*fh + (ivs - centerv)*fv + spatial_phase_offset)
-    spatial_grating_cos = np.cos((ihs - centerh)*fh + (ivs - centerv)*fv + spatial_phase_offset)
+    spatial_grating_sin = backend.sin((ihs - centerh)*fh + (ivs - centerv)*fv + spatial_phase_offset)
+    spatial_grating_cos = backend.cos((ihs - centerh)*fh + (ivs - centerv)*fv + spatial_phase_offset)
 
     spatial_gabor_sin = spatial_gaussian * spatial_grating_sin
     spatial_gabor_cos = spatial_gaussian * spatial_grating_cos
 
     ##############################
-    temporal_gaussian = np.exp(-(dt - 0.5)**2/(2*temporal_env**2))
-    temporal_grating_sin = np.sin((dt - 0.5)*ft)
-    temporal_grating_cos = np.cos((dt - 0.5)*ft)
+    temporal_gaussian = backend.exp(-(dt - 0.5)**2/(2*temporal_env**2))
+    temporal_grating_sin = backend.sin((dt - 0.5)*ft)
+    temporal_grating_cos = backend.cos((dt - 0.5)*ft)
 
     temporal_gabor_sin = temporal_gaussian*temporal_grating_sin
     temporal_gabor_cos = temporal_gaussian*temporal_grating_cos
@@ -336,7 +259,7 @@ def mk_3d_gabor(vhsize,
     return spatial_gabor_sin, spatial_gabor_cos, temporal_gabor_sin, temporal_gabor_cos
 
 
-def generate_3dgabor_array(vhsize=(1024, 576),
+def generate_3dgabor_array(vhsize=(576,1024),
                            stimulus_fps=24,
                            aspect_ratio='auto',
                            filter_temporal_width='auto',
@@ -349,7 +272,6 @@ def generate_3dgabor_array(vhsize=(1024, 576),
                            temporal_env=0.3,
                            phase_offset=0.0):
     '''
-    gabor_hvt_size : (vdim, hdim, tdim),
     '''
     vdim, hdim = vhsize
     if aspect_ratio == 'auto':
@@ -377,31 +299,33 @@ def generate_3dgabor_array(vhsize=(1024, 576),
 
 
 def dotspatial_frames(spatial_gabor_sin, spatial_gabor_cos,
-                      stimuli,
+                      stimulus,
                       masklimit=0.001):
-    '''Dot the spatial gabor filters filter with the stimuli
+    '''Dot the spatial gabor filters filter with the stimulus
 
     Parameters
     ----------
-    spatial_gabor_sin, spatial_gabor_cos : np.array, (vdim,hdim)
+    spatial_gabor_sin : np.array, (vdim,hdim)
+    spatial_gabor_cos : np.array, (vdim,hdim)
         Spatial gabor quadrature pair
-    stimuli : 2D np.array (n, vdim*hdim)
+    stimulus : 2D np.array (nimages, vdim*hdim)
         The movie frames with the spatial dimension collapsed.
     masklimit : float-like
         Threshold to find the non-zero filter region
 
     Returns
     -------
-    channel_sin, channel_cos : np.ndarray, (n, )
+    channel_sin : np.ndarray, (nimages, )
+    channel_cos : np.ndarray, (nimages, )
         The filter response to each stimulus
         The quadrature pair can be combined: (x^2 + y^2)^0.5
     '''
-    gabors = np.asarray([spatial_gabor_sin.ravel(),
-                         spatial_gabor_cos.ravel()])
-
-    # dot the gabors with the stimuli
-    mask = np.abs(gabors).sum(0) > masklimit
-    gabor_prod = np.dot(gabors[:,mask].squeeze(), stimuli.T[mask].squeeze()).T
+    backend = get_backend()
+    gabors = backend.stack([spatial_gabor_sin.reshape(-1),
+                            spatial_gabor_cos.reshape(-1)])
+    # dot the gabors with the stimulus
+    mask = backend.abs(gabors).sum(0) > masklimit
+    gabor_prod = (gabors[:, mask] @ stimulus.T[mask]).T
     gabor_sin, gabor_cos = gabor_prod[:,0], gabor_prod[:,1]
     return gabor_sin, gabor_cos
 
@@ -410,44 +334,49 @@ def dotdelay_frames(spatial_gabor_sin, spatial_gabor_cos,
                     temporal_gabor_sin, temporal_gabor_cos,
                     stimulus,
                     masklimit=0.001):
-    '''Convolve the motion-energy filter with a stimulus
+    '''Convolve the motion energy filter with a stimulus
 
     Parameters
     ----------
-    spatial_gabor_sin, spatial_gabor_cos : np.array, (vdim,hdim)
+    spatial_gabor_sin : np.array, (vdim,hdim)
+    spatial_gabor_cos : np.array, (vdim,hdim)
         Spatial gabor quadrature pair
 
-    temporal_gabor_sin, temporal_gabor_cos : np.array, (tdim)
+    temporal_gabor_sin : np.array, (temporal_filter_width,)
+    temporal_gabor_cos : np.array, (temporal_filter_width,)
         Temporal gabor quadrature pair
 
-    stimulus : 2D np.array (n, vdim*hdim)
+    stimulus : 2D np.array (nimages, vdim*hdim)
         The movie frames with the spatial dimension collapsed.
 
     Returns
     -------
-    channel_sin, channel_cos : np.ndarray, (n, )
+    channel_sin : np.ndarray, (nimages, )
+    channel_cos : np.ndarray, (nimages, )
         The filter response to the stimulus at each time point
         The quadrature pair can be combined: (x^2 + y^2)^0.5
     '''
 
+    backend = get_backend()
+
     gabor_sin, gabor_cos = dotspatial_frames(spatial_gabor_sin, spatial_gabor_cos,
                                              stimulus, masklimit=masklimit)
-    gabor_prod = np.c_[gabor_sin, gabor_cos]
+    gabor_prod = backend.column_stack([gabor_sin, gabor_cos])
 
-
-    temporal_gabors = np.asarray([temporal_gabor_sin,
-                                  temporal_gabor_cos])
+    temporal_gabors = backend.stack([temporal_gabor_sin,
+                                     temporal_gabor_cos])
 
     # dot the product with the temporal gabors
-    outs = np.dot(gabor_prod[:, [0]], temporal_gabors[[1]]) + np.dot(gabor_prod[:, [1]], temporal_gabors[[0]])
-    outc = np.dot(-gabor_prod[:, [0]], temporal_gabors[[0]]) + np.dot(gabor_prod[:, [1]], temporal_gabors[[1]])
+    outs =  gabor_prod[:, [0]] @ temporal_gabors[[1]] + gabor_prod[:, [1]] @ temporal_gabors[[0]]
+    outc = -gabor_prod[:, [0]] @ temporal_gabors[[0]] + gabor_prod[:, [1]] @ temporal_gabors[[1]]
 
     # sum across delays
-    nouts = np.zeros_like(outs)
-    noutc = np.zeros_like(outc)
-    tdxc = int(np.ceil(outs.shape[1]/2.0))
-    delays = np.arange(outs.shape[1])-tdxc +1
-    for ddx, num in enumerate(delays):
+    nouts = backend.zeros_like(outs)
+    noutc = backend.zeros_like(outc)
+    tdxc = int(math.ceil(outs.shape[1]/2.0))
+    delays = range(outs.shape[1])
+    for ddx in delays:
+        num = ddx - tdxc + 1
         if num == 0:
             nouts[:, ddx] = outs[:,ddx]
             noutc[:, ddx] = outc[:,ddx]
@@ -465,26 +394,27 @@ def dotdelay_frames(spatial_gabor_sin, spatial_gabor_cos,
 
 def mk_spatiotemporal_gabor(spatial_gabor_sin, spatial_gabor_cos,
                             temporal_gabor_sin, temporal_gabor_cos):
-    '''Make 3D motion-energy filter defined by the spatial and temporal gabors.
+    '''Make 3D motion energy filter defined by the spatial and temporal gabors.
 
     Takes the output of :func:`mk_3d_gabor` and constructs the 3D filter.
     This is useful for visualization.
 
     Parameters
     ----------
-    spatial_gabor_sin, spatial_gabor_cos : np.array, (vdim,hdim)
+    spatial_gabor_sin : np.array, (vdim,hdim)
+    spatial_gabor_cos : np.array, (vdim,hdim)
         Spatial gabor quadrature pair
-    temporal_gabor_sin, temporal_gabor_cos : np.array, (tdim)
+    temporal_gabor_sin : np.array, (filter_temporal_width,)
+    temporal_gabor_cos : np.array, (filter_temporal_width,)
         Temporal gabor quadrature pair
 
     Returns
     -------
-    motion_energy_filter : np.array, (vdim, hdim, tdim)
-        The 3D motion-energy filter
-
+    motion_energy_filter : np.array, (vdim, hdim, filter_temporal_width)
+        The motion energy filter
     '''
-    a = np.dot(-spatial_gabor_sin.ravel()[...,None], temporal_gabor_sin[...,None].T)
-    b = np.dot(spatial_gabor_cos.ravel()[...,None], temporal_gabor_cos[...,None].T)
+    a = -spatial_gabor_sin.ravel()[...,None] @ temporal_gabor_sin[...,None].T
+    b =  spatial_gabor_cos.ravel()[...,None] @ temporal_gabor_cos[...,None].T
     x,y = spatial_gabor_sin.shape
     t = temporal_gabor_sin.shape[0]
     return (a+b).reshape(x,y,t)
@@ -496,7 +426,7 @@ def compute_spatial_gabor_responses(stimulus,
                                     spatial_frequencies=[0,2,4,8,16,32],
                                     quadrature_combination=sqrt_sum_squares,
                                     output_nonlinearity=log_compress,
-                                    dtype=np.float64,
+                                    dtype='float64',
                                     dozscore=True):
     """Compute the spatial gabor filters' response to each stimulus.
 
@@ -517,13 +447,14 @@ def compute_spatial_gabor_responses(stimulus,
     dozscore : bool, optional
         Whether to z-score the channel responses in time
 
-    dtype : np.dtype
-        Defaults to np.float64
+    dtype : str or dtype
+        Defaults to 'float64'
 
     Returns
     -------
     filter_responses : np.array, (n, nfilters)
     """
+    backend = get_backend()
     nimages, vdim, hdim = stimulus.shape
     vhsize = (vdim, hdim)
 
@@ -549,7 +480,7 @@ def compute_spatial_gabor_responses(stimulus,
     info = 'Computing responses for #%i filters across #%i images (aspect_ratio=%0.03f)'
     print(info%(len(gabor_parameters), nimages, aspect_ratio))
 
-    channels = np.zeros((nimages, len(gabor_parameters)), dtype=dtype)
+    channels = backend.zeros((nimages, len(gabor_parameters)), dtype=dtype)
     for idx, gabor_param_dict in iterator_func(enumerate(filters),
                                           '%s.compute_spatial_gabor_responses'%__name__,
                                           total=len(gabor_parameters)):
@@ -562,6 +493,7 @@ def compute_spatial_gabor_responses(stimulus,
     channels = output_nonlinearity(channels)
     if dozscore:
         from scipy.stats import zscore
+        channels = backend.to_numpy(channels)
         channels = zscore(channels)
     return channels
 
@@ -573,9 +505,9 @@ def compute_filter_responses(stimulus,
                              quadrature_combination=sqrt_sum_squares,
                              output_nonlinearity=log_compress,
                              dozscore=True,
-                             dtype=np.float64,
+                             dtype='float64',
                              pyramid_parameters={}):
-    """Compute the motion-energy filters' response to the stimuli.
+    """Compute the motion energy filters' response to the stimuli.
 
     Parameters
     ----------
@@ -599,17 +531,18 @@ def compute_filter_responses(stimulus,
     dozscore : bool, optional
         Whether to z-score the channel responses in time
 
-    dtype : np.dtype
-        Defaults to np.float64
+    dtype : str or dtype
+        Defaults to 'float64'
 
     pyramid_parameters: dict
         See :func:`mk_moten_pyramid_params` for details on parameters
-        specifiying a motion-energy pyramid.
+        specifiying a motion energy pyramid.
 
     Returns
     -------
     filter_responses : np.array, (n, nfilters)
     """
+    backend = get_backend()
     nimages, vdim, hdim = stimulus.shape
     stimulus = stimulus.reshape(stimulus.shape[0], -1)
     vhsize = (vdim, hdim)
@@ -635,7 +568,7 @@ def compute_filter_responses(stimulus,
     info = 'Computing responses for #%i filters across #%i images (aspect_ratio=%0.03f)'
     print(info%(len(gabor_parameters), nimages, aspect_ratio))
 
-    channels = np.zeros((nimages, len(gabor_parameters)), dtype=dtype)
+    channels = backend.zeros((nimages, len(gabor_parameters)), dtype=dtype)
     for idx, gabor_param_dict in iterator_func(enumerate(filters),
                                           '%s.compute_filter_responses'%__name__,
                                           total=len(filters)):
@@ -654,8 +587,327 @@ def compute_filter_responses(stimulus,
     channels = output_nonlinearity(channels)
     if dozscore:
         from scipy.stats import zscore
+        channels = backend.to_numpy(channels)
         channels = zscore(channels)
     return channels
+
+
+##############################
+# batched computation
+##############################
+
+def mk_3d_gabor_batched(vhsize, filters_batch):
+    '''Build spatial and temporal gabor filter banks for a batch of filters.
+
+    Vectorizes :func:`mk_3d_gabor` across multiple filters so that all
+    gabor arrays are constructed with batched tensor operations instead
+    of a Python for-loop.
+
+    Parameters
+    ----------
+    vhsize : tuple of ints, (vdim, hdim)
+    filters_batch : list of dicts
+        Each dict has the same keys accepted by :func:`mk_3d_gabor`.
+
+    Returns
+    -------
+    spatial_gabors_sin : array, (B, npixels)
+    spatial_gabors_cos : array, (B, npixels)
+    temporal_gabors_sin : array, (B, T)
+    temporal_gabors_cos : array, (B, T)
+    '''
+    backend = get_backend()
+    B = len(filters_batch)
+    vdim, hdim = vhsize
+    npixels = vdim * hdim
+
+    f0 = filters_batch[0]
+    aspect_ratio = f0.get('aspect_ratio', 'auto')
+    if aspect_ratio == 'auto':
+        aspect_ratio = hdim / float(vdim)
+
+    stimulus_fps = f0['stimulus_fps']
+    filter_temporal_width = int(f0['filter_temporal_width'])
+
+    # Validate that shared parameters are consistent across the batch
+    for f in filters_batch[1:]:
+        assert int(f['filter_temporal_width']) == filter_temporal_width, \
+            "All filters in a batch must share the same filter_temporal_width"
+        assert f['stimulus_fps'] == stimulus_fps, \
+            "All filters in a batch must share the same stimulus_fps"
+
+    # Extract per-filter parameters as 1-D arrays
+    centerh = backend.asarray([f['centerh'] for f in filters_batch])
+    centerv = backend.asarray([f['centerv'] for f in filters_batch])
+    direction = backend.asarray([f['direction'] for f in filters_batch])
+    spatial_freq = backend.asarray([f['spatial_freq'] for f in filters_batch])
+    spatial_env = backend.asarray([f['spatial_env'] for f in filters_batch])
+    temporal_freq = backend.asarray([f['temporal_freq'] for f in filters_batch])
+    temporal_env = backend.asarray([f['temporal_env'] for f in filters_batch])
+    spatial_phase_offset = backend.asarray(
+        [f.get('spatial_phase_offset', 0.0) for f in filters_batch])
+
+    # Shared spatial grid -- (vdim, hdim)
+    dh = backend.linspace(0, aspect_ratio, hdim, endpoint=True)
+    dv = backend.linspace(0, 1, vdim, endpoint=True)
+    ihs, ivs = backend.meshgrid(dh, dv)  # (vdim, hdim)
+
+    # Reshape for broadcasting: params → (B, 1, 1), grid → (1, vdim, hdim)
+    dir_rad = direction / 180.0 * backend.pi
+    fh = (-spatial_freq * backend.cos(dir_rad) * 2 * backend.pi).reshape(B, 1, 1)
+    fv = (spatial_freq * backend.sin(dir_rad) * 2 * backend.pi).reshape(B, 1, 1)
+    ch = centerh.reshape(B, 1, 1)
+    cv = centerv.reshape(B, 1, 1)
+    se = spatial_env.reshape(B, 1, 1)
+    spo = spatial_phase_offset.reshape(B, 1, 1)
+
+    ihs_3d = ihs.reshape(1, vdim, hdim)  # broadcast over batch
+    ivs_3d = ivs.reshape(1, vdim, hdim)
+
+    dih = ihs_3d - ch  # (B, vdim, hdim)
+    div = ivs_3d - cv
+
+    spatial_gaussian = backend.exp(-(dih ** 2 + div ** 2) / (2 * se ** 2))
+    phase = dih * fh + div * fv + spo
+    spatial_gabors_sin = (spatial_gaussian * backend.sin(phase)).reshape(B, npixels)
+    spatial_gabors_cos = (spatial_gaussian * backend.cos(phase)).reshape(B, npixels)
+
+    # Temporal filters -- (B, T)
+    dt = backend.linspace(0, 1, filter_temporal_width, endpoint=False)  # (T,)
+    ft = (temporal_freq * (filter_temporal_width / float(stimulus_fps))
+          * 2 * backend.pi).reshape(B, 1)
+    te = temporal_env.reshape(B, 1)
+    dt_3d = dt.reshape(1, filter_temporal_width)
+
+    temporal_gaussian = backend.exp(-(dt_3d - 0.5) ** 2 / (2 * te ** 2))
+    temporal_gabors_sin = temporal_gaussian * backend.sin((dt_3d - 0.5) * ft)
+    temporal_gabors_cos = temporal_gaussian * backend.cos((dt_3d - 0.5) * ft)
+
+    return spatial_gabors_sin, spatial_gabors_cos, temporal_gabors_sin, temporal_gabors_cos
+
+
+def _compute_temporal_pad(filters):
+    '''Compute the number of padding frames needed for temporal batching.
+
+    The temporal convolution shifts frames by up to
+    ``filter_temporal_width // 2`` positions in either direction.  To
+    avoid edge artifacts when processing temporal batches, each batch is
+    conservatively padded by ``filter_temporal_width - 1`` frames on
+    each side.  The filter width is negligible compared to typical
+    stimulus durations, so the extra overlap imposes little overhead.
+
+    Parameters
+    ----------
+    filters : list of dicts
+        Filter parameter dictionaries.
+
+    Returns
+    -------
+    pad : int
+        Number of frames to pad on each side of a temporal batch.
+    '''
+    # All filters in a pyramid share the same filter_temporal_width,
+    # but compute the max across all filters to be safe.
+    max_filter_temporal_width = 0
+    for f in filters:
+        filter_temporal_width = f.get('filter_temporal_width', 'auto')
+        if filter_temporal_width == 'auto':
+            filter_temporal_width = int(f['stimulus_fps'] * (2 / 3.))
+        max_filter_temporal_width = max(max_filter_temporal_width,
+                                        int(filter_temporal_width))
+    # The delay shifting in project_stimulus_batched makes the output at
+    # frame t depend on input frames in [t - (T - tdxc), t + (tdxc - 1)],
+    # where tdxc = ceil(T / 2), i.e. at most T // 2 frames away.  Pad by
+    # T - 1 frames to stay conservative; the extra overlap is negligible
+    # compared to typical stimulus durations.
+    return max_filter_temporal_width - 1 if max_filter_temporal_width > 0 else 0
+
+
+def project_stimulus_batched(stimulus,
+                             filters,
+                             quadrature_combination=sqrt_sum_squares,
+                             output_nonlinearity=log_compress,
+                             vhsize=(),
+                             dtype='float32',
+                             batch_size=128,
+                             stimulus_batch_size=None,
+                             masklimit=0.001,
+                             frames_in_cpu=False,
+                             responses_in_cpu=False):
+    '''Compute motion energy responses using batched operations.
+
+    Functionally equivalent to :func:`project_stimulus` but constructs
+    spatial and temporal gabor filter banks in batches and uses a single
+    large matrix multiply per batch instead of per-filter dot products.
+    This is significantly faster on GPU backends and can also be faster
+    on CPU for large filter sets.
+
+    Parameters
+    ----------
+    stimulus : array, (nimages, vdim, hdim) or (nimages, npixels)
+        The movie frames.
+    filters : list of dicts
+        Filter parameter dictionaries (as produced by a pyramid).
+    quadrature_combination : callable, optional
+        Defaults to ``sqrt_sum_squares``.
+    output_nonlinearity : callable, optional
+        Defaults to ``log_compress``.
+    vhsize : tuple of ints
+        ``(vdim, hdim)`` required when stimulus is 2-D.
+    dtype : str
+        Output dtype.
+    batch_size : int
+        Number of filters to process simultaneously.  Larger values use
+        more memory but reduce Python-loop overhead.
+    stimulus_batch_size : int or None
+        Number of stimulus frames to process at a time.  When ``None``
+        (default), all frames are processed together. Otherwise, the
+        stimulus is processed in frame batchs with this size.
+    masklimit : float
+        Threshold for zeroing near-zero gabor pixels. Matches the
+        ``masklimit`` parameter of :func:`dotspatial_frames`.
+    frames_in_cpu : bool, optional
+        When ``False`` (default), the entire stimulus is moved to the
+        active backend device before processing. When ``True``, only the
+        frames in each batch are copied to reduce VRAM use.
+    responses_in_cpu : bool, optional
+        When ``False`` (default), the full ``(nimages, nfilters)`` output
+        array is allocated on the active backend device.  When ``True``, 
+        the output array is a numpy array on CPU, and each batch's response
+        is copied out of the GPU at to reduce VRAM use.
+
+    Returns
+    -------
+    filter_responses : array, (nimages, nfilters)
+        When ``responses_in_cpu=True`` this is always a NumPy ndarray.
+        Otherwise the array lives on the active backend device.
+    '''
+    import numpy as _np
+
+    if stimulus.ndim == 3:
+        nimages, vdim, hdim = stimulus.shape
+        # reshape with explicit sizes (not -1) so empty stimuli also work
+        stimulus = stimulus.reshape(nimages, vdim * hdim)
+        vhsize = (vdim, hdim)
+
+    backend = get_backend()
+
+    if frames_in_cpu:
+        # Keep stimulus in CPU; convert to a plain NumPy array so that
+        # per-chunk slices remain on CPU until explicitly moved to device.
+        # backend.to_numpy() handles both plain arrays and device tensors.
+        stimulus = _np.asarray(backend.to_numpy(stimulus))
+    else:
+        stimulus = backend.asarray(stimulus)
+
+    assert stimulus.ndim == 2
+    assert isinstance(vhsize, tuple) and len(vhsize) == 2
+    assert vhsize[0] * vhsize[1] == stimulus.shape[1]
+    if batch_size <= 0:
+        raise ValueError(f"batch_size must be positive, got {batch_size}")
+    if stimulus_batch_size is not None and stimulus_batch_size <= 0:
+        raise ValueError(
+            f"stimulus_batch_size must be positive or None, got {stimulus_batch_size}")
+
+    nfilters = len(filters)
+    nimages = stimulus.shape[0]
+
+    # Determine temporal padding for stimulus batching
+    if stimulus_batch_size is not None:
+        temporal_pad = _compute_temporal_pad(filters)
+    else:
+        temporal_pad = 0
+        # Process all frames at once (max with 1 so that range() below
+        # gets a nonzero step when the stimulus is empty).
+        stimulus_batch_size = max(nimages, 1)
+
+    if responses_in_cpu:
+        filter_responses = _np.zeros((nimages, nfilters), dtype=_dtype_to_str(dtype))
+    else:
+        filter_responses = backend.zeros((nimages, nfilters), dtype=dtype)
+
+    # Iterate over filter batches first so that gabor banks are computed
+    # once per batch and reused across all temporal chunks.
+    for batch_start in range(0, nfilters, batch_size):
+        batch_end = min(batch_start + batch_size, nfilters)
+        batch_filters = filters[batch_start:batch_end]
+        B = len(batch_filters)
+
+        # Build gabor filter banks for this batch (computed once)
+        sg_sin, sg_cos, tg_sin, tg_cos = mk_3d_gabor_batched(vhsize,
+                                                               batch_filters)
+        # sg_sin: (B, npixels), tg_sin: (B, T)
+
+        # Apply per-filter mask: zero out pixels where the gabor
+        # amplitude is below threshold (matches dotspatial_frames
+        # masklimit behaviour without breaking the batched matmul).
+        gabor_mask = (backend.abs(sg_sin) + backend.abs(sg_cos)) > masklimit
+        sg_sin = sg_sin * gabor_mask
+        sg_cos = sg_cos * gabor_mask
+
+        T = tg_sin.shape[1]
+        tdxc = int(math.ceil(T / 2.0))
+
+        # Iterate over temporal batches of the stimulus
+        for t_start in range(0, nimages, stimulus_batch_size):
+            t_end = min(t_start + stimulus_batch_size, nimages)
+
+            # Compute padded window boundaries
+            pad_start = max(t_start - temporal_pad, 0)
+            pad_end = min(t_end + temporal_pad, nimages)
+
+            # Extract the padded stimulus chunk
+            stim_chunk = stimulus[pad_start:pad_end]  # (chunk_len, npixels)
+            chunk_len = stim_chunk.shape[0]
+
+            if frames_in_cpu:
+                # Move only this chunk to the active device
+                stim_chunk = backend.asarray(stim_chunk)
+
+            # Offsets to slice valid (non-padded) results from the chunk output
+            valid_start = t_start - pad_start
+            valid_end = valid_start + (t_end - t_start)
+
+            # stimulus transpose for this chunk -- (npixels, chunk_len)
+            stim_T = stim_chunk.T
+
+            # Spatial dot product -- single matmul per batch
+            # (B, npixels) @ (npixels, chunk_len) → (B, chunk_len) → transpose
+            spatial_sin = (sg_sin @ stim_T).T  # (chunk_len, B)
+            spatial_cos = (sg_cos @ stim_T).T  # (chunk_len, B)
+
+            # Temporal convolution + delay shifting.
+            channel_sin = backend.zeros((chunk_len, B), dtype=dtype)
+            channel_cos = backend.zeros((chunk_len, B), dtype=dtype)
+            for ddx in range(T):
+                num = ddx - tdxc + 1
+                curr_outs = spatial_sin * tg_cos[:, ddx] + spatial_cos * tg_sin[:, ddx]
+                curr_outc = -spatial_sin * tg_sin[:, ddx] + spatial_cos * tg_cos[:, ddx]
+                if num == 0:
+                    channel_sin += curr_outs
+                    channel_cos += curr_outc
+                elif num > 0:
+                    channel_sin[num:, :] += curr_outs[:-num, :]
+                    channel_cos[num:, :] += curr_outc[:-num, :]
+                elif num < 0:
+                    channel_sin[:num, :] += curr_outs[abs(num):, :]
+                    channel_cos[:num, :] += curr_outc[abs(num):, :]
+
+            # Extract only the valid (non-padded) portion
+            channel_sin = channel_sin[valid_start:valid_end]
+            channel_cos = channel_cos[valid_start:valid_end]
+
+            channel_response = quadrature_combination(channel_sin, channel_cos)
+            channel_response = output_nonlinearity(channel_response)
+
+            if responses_in_cpu:
+                filter_responses[t_start:t_end, batch_start:batch_end] = (
+                    backend.to_numpy(channel_response))
+            else:
+                filter_responses[t_start:t_end, batch_start:batch_end] = (
+                    channel_response)
+
+    return filter_responses
 
 
 def mk_moten_pyramid_params(stimulus_fps,
@@ -672,23 +924,27 @@ def mk_moten_pyramid_params(stimulus_fps,
                             spatial_phase_offset=0.0,
                             include_edges=False,
                             ):
-    """Parametrize a motion-energy pyramid that tiles the stimulus.
+    """Parametrize a motion energy pyramid that tiles the stimulus.
 
     Parameters
     ----------
-    stimulus_fps : scalar, Hz
-        Temporal resolution of the stimulus (e..g. 15)
-    filter_temporal_width : int, Hz
-        Temporal window of the motion-energy filter (e.g. 10)
-        Defaults to approximately 0.666[secs] (int(stimulus_fps*(2/3))).
-    temporal_frequencies : array-like, Hz
-        Temporal frequencies of the filters for use on the stimulus
-    spatial_frequencies : array-like, degrees
+    stimulus_fps : scalar, [Hz]
+        Stimulus playback speed in frames per second.
+    spatial_frequencies : array-like, [cycles-per-image]
         Spatial frequencies for the filters
-    spatial_directions : array-like, degrees
+    spatial_directions : array-like, [degrees]
         Direction of filter motion. Degree position corresponds
-        to standard unit-circle coordinates.
-
+        to standard unit-circle coordinates (i.e. 0=right, 180=left).
+    temporal_frequencies : array-like, [Hz]
+        Temporal frequencies of the filters
+    filter_temporal_width : int
+        Temporal window of the motion energy filter (e.g. 10).
+        Defaults to approximately 0.666[secs] (`floor(stimulus_fps*(2/3))`).
+    aspect_ratio : optional, 'auto' or float-like,
+        Defaults to stimulus aspect ratio: hdim/vdim
+        Useful for preserving the spatial gabors circular even
+        when images have non-square aspect ratios. For example,
+        a 16:9 image would have `aspect_ratio`=16/9.
 
     sf_gauss_ratio : scalar
         The ratio of spatial frequency to gaussian s.d.
@@ -703,9 +959,6 @@ def mk_moten_pyramid_params(stimulus_fps,
         This controls the number of temporal cycles
     max_temp_env : scalar
         Defines the maximum s.d. of the temporal gaussian
-    aspect_ratio : scalar, horizontal/vertical
-        The image aspect ratio. This ensures full image
-        coverage for non-square images (e.g. 16:9)
     include_edges : bool
         Determines whether to include filters at the edge
         of the image which might be partially outside the
@@ -713,28 +966,33 @@ def mk_moten_pyramid_params(stimulus_fps,
 
     Returns
     -------
-    gabor_parameters : np.array, (nfilters, 7)
-        Parameters that defined the motion-energy filter
+    parameter_names : list of strings
+        The name of the parameters
+    gabor_parameters : 2D np.ndarray, (nfilters, 11)
+        Parameters that define the motion energy filter
         Each of the `nfilters` has the following parameters:
-            * centerh,centerv : x:horizontal and y:vertical position ('0,0' is top left)
-            * direction       : direction of motion [degrees] ('0' is rightwards)
+            * centerv,centerh : y:vertical and x:horizontal position ('0,0' is top left)
+            * direction       : direction of motion [degrees]
             * spatial_freq    : spatial frequency [cpi]
             * spatial_env     : spatial envelope (gaussian s.d.)
             * temporal_freq   : temporal frequency [Hz]
             * temporal_env    : temporal envelope (gaussian s.d.)
-            * filter_temporal_width : duration of filter in integer [frames]
-            * aspect_ratio    : stimulus aspect ratio e.g. 16:9 ~ 1.78
-            * stimulus_fps    : stimulus frames per second [Hz]
+            * filter_temporal_width : temporal window of filter [frames]
+            * aspect_ratio    : width/height
+            * stimulus_fps    : stimulus playback speed in frames per second
+            * spatial_phase_offset : filter phase offset in [degrees]
 
     Notes
     -----
     Same method as Nishimoto, et al., 2011.
     """
-    assert isinstance(aspect_ratio, (int, float, np.ndarray))
+    assert isinstance(aspect_ratio, (int, float)) or (hasattr(aspect_ratio, 'ndim'))
 
     def compute_envelope(freq, ratio):
-        return np.inf if freq == 0 else (1.0/freq)*ratio
+        return float('inf') if freq == 0 else (1.0/freq)*ratio
 
+    # mk_moten_pyramid_params always uses numpy for parameter construction
+    # since it produces metadata (filter parameters), not computed signals.
     spatial_frequencies = np.asarray(spatial_frequencies)
     spatial_directions = np.asarray(spatial_directions)
     temporal_frequencies = np.asarray(temporal_frequencies)

@@ -11,24 +11,19 @@
 ##############################
 # internal imports
 ##############################
-from moten import (pyramids,
-                   utils,
-                   core,
-                   viz,
-                   io,
-                   )
-
+from moten import core, io, pyramids, utils, viz
+from moten.backend import set_backend, get_backend
 
 # some default pyramids
 default_pyramids = pyramids.DefaultPyramids()
 
 
 def get_default_pyramid(vhsize=(144, 256), fps=24, **kwargs):
-    '''Construct a motion-energy pyramid
+    '''Construct a motion energy pyramid
 
-    A motion-energy pyramid consists of a set of
+    A motion energy pyramid consists of a set of
     spatio-temporal Gabor filters that tile the screen.
-    Motion-energy features are extracted by convolving the
+    motion energy features are extracted by convolving the
     spatio-temporal Gabor filters with the stimulus movie.
 
     Parameters
@@ -56,7 +51,14 @@ def get_default_pyramid(vhsize=(144, 256), fps=24, **kwargs):
                                         **kwargs)
 
 
-__all__ = ['utils', 'core', 'viz', 'io']
+__all__ = ['utils', 'core', 'viz', 'io', 'set_backend', 'get_backend']
+
+# Version is automatically managed by setuptools-scm, which generates
+# moten/_version.py during the build from the latest git tag.
+try:
+    from moten._version import version as __version__
+except ImportError:
+    __version__ = '0.0.0+unknown'
 
 if __name__ == '__main__':
     pass
