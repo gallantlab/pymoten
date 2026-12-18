@@ -45,7 +45,8 @@ moten_features = pyramid.project_stimulus(luminance_images)
 # channel across time so all spatial scales can be visualized on a common
 # scale.
 
-features_z = np.nan_to_num(zscore(moten_features, axis=0))
+with np.errstate(divide='ignore', invalid='ignore'):
+    features_z = np.nan_to_num(zscore(moten_features, axis=0))
 
 # %%
 # Static lineplot visualization of a single frame
