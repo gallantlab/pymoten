@@ -1231,6 +1231,9 @@ class TestAdversarialRegressions:
         np.testing.assert_array_equal(backend.to_numpy(z), 0.0)
 
         cond = backend.asarray([[True, False], [False, True]])
+        assert backend.to_numpy(cond).dtype == np.bool_
+        ints = backend.asarray([1, 2, 3])
+        assert backend.to_numpy(ints).dtype.kind in ("i", "u")
         a = backend.asarray([[1.0, 2.0], [3.0, 4.0]])
         b = backend.asarray([[0.0, 0.0], [0.0, 0.0]])
         w = backend.to_numpy(backend.where(cond, a, b))

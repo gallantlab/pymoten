@@ -45,9 +45,13 @@ def asarray(x, dtype=None, device=None):
         elif hasattr(x, 'dtype') and hasattr(x.dtype, 'name'):
             dtype = x.dtype.name
         else:
-            # Plain Python lists/scalars default to float32 on MPS
-            # since MPS doesn't support float64
-            dtype = "float32"
+            # Infer dtype via a CPU tensor so Python bool/int inputs keep their
+            # dtype (e.g. bool for torch.where) while float64 is downcast below.
+            try:
+                x = torch.as_tensor(x)
+                dtype = x.dtype
+            except TypeError:
+                dtype = None
     if dtype is not None:
         dtype = _dtype_to_str(dtype)
         dtype = _check_dtype_torch_mps(dtype)
@@ -70,6 +74,8 @@ def asarray(x, dtype=None, device=None):
         if torch.is_tensor(x) and x.device.type != 'cpu':
             x = x.cpu()
         arr = np.asarray(x, dtype=_dtype_to_str(dtype))
+        if dtype is None:
+            dtype = _resolve_torch_dtype(_check_dtype_torch_mps(arr.dtype.name))
         return torch.as_tensor(arr, dtype=dtype, device=device)
 
 
