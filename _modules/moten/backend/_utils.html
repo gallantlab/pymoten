@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -109,71 +109,77 @@
            <div itemprop="articleBody">
              
   <h1>Source code for moten.backend._utils</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Backend utilities for pymoten.</span>
+<span></span><span class="sd">"""Backend utilities for pymoten.</span>
 
 <span class="sd">Provides set_backend/get_backend for switching between numpy and torch.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
 <span class="n">ALL_BACKENDS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;numpy&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;torch&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;torch_cuda&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;torch_mps&quot;</span><span class="p">,</span>
+    <span class="s2">"numpy"</span><span class="p">,</span>
+    <span class="s2">"torch"</span><span class="p">,</span>
+    <span class="s2">"torch_cuda"</span><span class="p">,</span>
+    <span class="s2">"torch_mps"</span><span class="p">,</span>
 <span class="p">]</span>
 
-<span class="n">CURRENT_BACKEND</span> <span class="o">=</span> <span class="s2">&quot;numpy&quot;</span>
+<span class="n">CURRENT_BACKEND</span> <span class="o">=</span> <span class="s2">"numpy"</span>
+<span class="n">_CURRENT_BACKEND_NAME</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_CURRENT_BACKEND_MODULE</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="set_backend">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.html#moten.set_backend">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">set_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">&quot;raise&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Set the backend using a global variable, and return the backend module.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Set the backend using a global variable, and return the backend module.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    backend : str or module</span>
 <span class="sd">        Name or module of the backend.</span>
-<span class="sd">    on_error : str in {&quot;raise&quot;, &quot;warn&quot;}</span>
+<span class="sd">    on_error : str in {"raise", "warn"}</span>
 <span class="sd">        Define what is done if the backend fails to be loaded.</span>
-<span class="sd">        If &quot;warn&quot;, this function only warns, and keeps the previous backend.</span>
-<span class="sd">        If &quot;raise&quot;, this function raises on errors.</span>
+<span class="sd">        If "warn", this function only warns, and keeps the previous backend.</span>
+<span class="sd">        If "raise", this function raises on errors.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    module : python module</span>
 <span class="sd">        Module of the backend.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">global</span> <span class="n">CURRENT_BACKEND</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">CURRENT_BACKEND</span><span class="p">,</span> <span class="n">_CURRENT_BACKEND_NAME</span><span class="p">,</span> <span class="n">_CURRENT_BACKEND_MODULE</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">):</span>
             <span class="n">backend</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span>
 
         <span class="k">if</span> <span class="n">backend</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ALL_BACKENDS</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unknown backend=</span><span class="si">%r</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown backend=</span><span class="si">%r</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="p">))</span>
 
-        <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">__package__</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span> <span class="o">+</span> <span class="n">backend</span><span class="p">)</span>
+        <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">__package__</span> <span class="o">+</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">backend</span><span class="p">)</span>
         <span class="n">CURRENT_BACKEND</span> <span class="o">=</span> <span class="n">backend</span>
+        <span class="n">_CURRENT_BACKEND_NAME</span> <span class="o">=</span> <span class="n">backend</span>
+        <span class="n">_CURRENT_BACKEND_MODULE</span> <span class="o">=</span> <span class="n">module</span>
 
-        <span class="k">if</span> <span class="n">backend</span> <span class="o">==</span> <span class="s2">&quot;torch_mps&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">backend</span> <span class="o">==</span> <span class="s2">"torch_mps"</span><span class="p">:</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;You are using the torch_mps backend which operates with &quot;</span>
-                <span class="s2">&quot;float32 precision. Results may be less precise than other &quot;</span>
-                <span class="s2">&quot;backends due to MPS framework limitations.&quot;</span><span class="p">,</span>
+                <span class="s2">"You are using the torch_mps backend which operates with "</span>
+                <span class="s2">"float32 precision. Results may be less precise than other "</span>
+                <span class="s2">"backends due to MPS framework limitations."</span><span class="p">,</span>
                 <span class="ne">UserWarning</span>
             <span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">on_error</span> <span class="o">==</span> <span class="s2">&quot;raise&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">on_error</span> <span class="o">==</span> <span class="s2">"raise"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">error</span>
-        <span class="k">elif</span> <span class="n">on_error</span> <span class="o">==</span> <span class="s2">&quot;warn&quot;</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Setting backend to </span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
-                          <span class="sa">f</span><span class="s2">&quot;Falling back to </span><span class="si">{</span><span class="n">CURRENT_BACKEND</span><span class="si">}</span><span class="s2"> backend.&quot;</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">on_error</span> <span class="o">==</span> <span class="s2">"warn"</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Setting backend to </span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="si">}</span><span class="s2">. "</span>
+                          <span class="sa">f</span><span class="s2">"Falling back to </span><span class="si">{</span><span class="n">CURRENT_BACKEND</span><span class="si">}</span><span class="s2"> backend."</span><span class="p">)</span>
             <span class="n">module</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Unknown value on_error=</span><span class="si">%r</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Unknown value on_error=</span><span class="si">%r</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="p">))</span>
 
     <span class="k">return</span> <span class="n">module</span></div>
 
@@ -182,22 +188,27 @@
 <div class="viewcode-block" id="get_backend">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.html#moten.get_backend">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_backend</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the current backend module.</span>
+<span class="w">    </span><span class="sd">"""Get the current backend module.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    module : python module</span>
 <span class="sd">        Module of the backend.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">__package__</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span> <span class="o">+</span> <span class="n">CURRENT_BACKEND</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">module</span></div>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">_CURRENT_BACKEND_NAME</span><span class="p">,</span> <span class="n">_CURRENT_BACKEND_MODULE</span>
+    <span class="k">if</span> <span class="n">_CURRENT_BACKEND_MODULE</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_CURRENT_BACKEND_NAME</span> <span class="o">!=</span> <span class="n">CURRENT_BACKEND</span><span class="p">:</span>
+        <span class="n">_CURRENT_BACKEND_MODULE</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span>
+            <span class="n">__package__</span> <span class="o">+</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">CURRENT_BACKEND</span>
+        <span class="p">)</span>
+        <span class="n">_CURRENT_BACKEND_NAME</span> <span class="o">=</span> <span class="n">CURRENT_BACKEND</span>
+    <span class="k">return</span> <span class="n">_CURRENT_BACKEND_MODULE</span></div>
 
 
 
 <div class="viewcode-block" id="benchmark">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.html#moten.benchmark">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">benchmark</span><span class="p">(</span><span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">vdim</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">hdim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">stimulus_fps</span><span class="o">=</span><span class="mi">24</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Benchmark motion energy computation across one or more backends.</span>
+<span class="w">    </span><span class="sd">"""Benchmark motion energy computation across one or more backends.</span>
 
 <span class="sd">    Runs a small motion energy pyramid projection and reports the wall-clock</span>
 <span class="sd">    time for each backend. Useful for comparing CPU vs GPU performance.</span>
@@ -230,9 +241,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from moten.backend import benchmark</span>
-<span class="sd">    &gt;&gt;&gt; results = benchmark(&quot;numpy&quot;)</span>
-<span class="sd">    &gt;&gt;&gt; print(f&quot;numpy: {results[&#39;numpy&#39;][&#39;duration_seconds&#39;]:.3f}s&quot;)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; results = benchmark("numpy")</span>
+<span class="sd">    &gt;&gt;&gt; print(f"numpy: {results['numpy']['duration_seconds']:.3f}s")</span>
+<span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -267,26 +278,29 @@
             <span class="p">)</span>
 
             <span class="c1"># Warm-up run (important for GPU backends)</span>
-            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
-            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">)</span>
+            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">)</span>
+            <span class="n">backend_mod</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
 
             <span class="c1"># Timed run -- original (per-filter)</span>
             <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">)</span>
+            <span class="n">backend_mod</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
             <span class="n">duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
 
             <span class="c1"># Timed run -- batched</span>
             <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+            <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">stimulus</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">)</span>
+            <span class="n">backend_mod</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
             <span class="n">duration_batched</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
 
             <span class="n">results</span><span class="p">[</span><span class="n">backend_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;duration_seconds&quot;</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
-                <span class="s2">&quot;duration_batched_seconds&quot;</span><span class="p">:</span> <span class="n">duration_batched</span><span class="p">,</span>
-                <span class="s2">&quot;speedup&quot;</span><span class="p">:</span> <span class="n">duration</span> <span class="o">/</span> <span class="n">duration_batched</span> <span class="k">if</span> <span class="n">duration_batched</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span>
-                <span class="s2">&quot;nimages&quot;</span><span class="p">:</span> <span class="n">nimages</span><span class="p">,</span>
-                <span class="s2">&quot;vhsize&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">),</span>
-                <span class="s2">&quot;nfilters&quot;</span><span class="p">:</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">nfilters</span><span class="p">,</span>
+                <span class="s2">"duration_seconds"</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
+                <span class="s2">"duration_batched_seconds"</span><span class="p">:</span> <span class="n">duration_batched</span><span class="p">,</span>
+                <span class="s2">"speedup"</span><span class="p">:</span> <span class="n">duration</span> <span class="o">/</span> <span class="n">duration_batched</span> <span class="k">if</span> <span class="n">duration_batched</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">),</span>
+                <span class="s2">"nimages"</span><span class="p">:</span> <span class="n">nimages</span><span class="p">,</span>
+                <span class="s2">"vhsize"</span><span class="p">:</span> <span class="p">(</span><span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">),</span>
+                <span class="s2">"nfilters"</span><span class="p">:</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">nfilters</span><span class="p">,</span>
             <span class="p">}</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="n">set_backend</span><span class="p">(</span><span class="n">original_backend</span><span class="p">)</span>
@@ -296,22 +310,22 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_dtype_to_str</span><span class="p">(</span><span class="n">dtype</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cast dtype to string, such as &quot;float32&quot;, or &quot;float64&quot;.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">dtype</span>
-    <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">):</span>  <span class="c1"># works for numpy</span>
-        <span class="k">return</span> <span class="n">dtype</span><span class="o">.</span><span class="n">name</span>
-    <span class="k">elif</span> <span class="s2">&quot;torch.&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">dtype</span><span class="p">):</span>  <span class="c1"># works for torch</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">dtype</span><span class="p">)[</span><span class="mi">6</span><span class="p">:]</span>
-    <span class="k">elif</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cast dtype to canonical string, such as "float32", or "float64"."""</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">elif</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;bool&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Cannot convert dtype </span><span class="si">{</span><span class="n">dtype</span><span class="si">!r}</span><span class="s2"> (type=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">) &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;to string. Supported: str, numpy dtype, torch dtype, None, or bool.&quot;</span>
-        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"bool"</span>
+    <span class="k">if</span> <span class="s2">"torch."</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">dtype</span><span class="p">):</span>  <span class="c1"># works for torch dtypes</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">dtype</span><span class="p">)[</span><span class="mi">6</span><span class="p">:]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">)):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Cannot convert dtype </span><span class="si">{</span><span class="n">dtype</span><span class="si">!r}</span><span class="s2"> (type=</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">) "</span>
+        <span class="sa">f</span><span class="s2">"to string. Supported: str, numpy/python dtype, torch dtype, None, or bool."</span>
+    <span class="p">)</span>
 </pre></div>
 
            </div>

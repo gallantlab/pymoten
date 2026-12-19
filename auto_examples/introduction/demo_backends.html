@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -140,15 +140,14 @@ compatible GPU.</p>
 <h2>Selecting a backend<a class="headerlink" href="#selecting-a-backend" title="Link to this heading"></a></h2>
 <p>Backends are managed with <a class="reference internal" href="../../autodoc/moten.backend.html#moten.backend.set_backend" title="moten.backend.set_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">moten.backend.set_backend()</span></code></a> and
 <a class="reference internal" href="../../autodoc/moten.backend.html#moten.backend.get_backend" title="moten.backend.get_backend"><code class="xref py py-func docutils literal notranslate"><span class="pre">moten.backend.get_backend()</span></code></a>. The default backend is <code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">moten</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">moten.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_backend</span><span class="p">,</span> <span class="n">get_backend</span><span class="p">,</span> <span class="n">ALL_BACKENDS</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Available backends:&quot;</span><span class="p">,</span> <span class="n">ALL_BACKENDS</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Current backend:&quot;</span><span class="p">,</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Available backends: [&#39;numpy&#39;, &#39;torch&#39;, &#39;torch_cuda&#39;, &#39;torch_mps&#39;]
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">moten</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">moten</span><span class="nn">.</span><span class="nn">backend</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.set_backend" title="moten.set_backend"><span class="n">set_backend</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.get_backend" title="moten.get_backend"><span class="n">get_backend</span></a><span class="p">,</span> <span class="n">ALL_BACKENDS</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Available backends:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ALL_BACKENDS</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Current backend:</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.get_backend" title="moten.get_backend"><span class="n">get_backend</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Available backends: ['numpy', 'torch', 'torch_cuda', 'torch_mps']
 Current backend: numpy
 </pre></div>
 </div>
@@ -158,28 +157,26 @@ Current backend: numpy
 <p>Let us create a small synthetic stimulus and a motion energy pyramid. We use
 random noise here so the example runs quickly and reproducibly, but in
 practice you would load a video with <a class="reference internal" href="../../autodoc/moten.io.html#moten.io.video2luminance" title="moten.io.video2luminance"><code class="xref py py-func docutils literal notranslate"><span class="pre">moten.io.video2luminance()</span></code></a>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">nimages</span><span class="p">,</span> <span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span> <span class="o">=</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span>
-<span class="n">stimulus_fps</span> <span class="o">=</span> <span class="mi">24</span>
-
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">luminance_images</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">nimages</span><span class="p">,</span> <span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">)</span>
-
-<span class="n">pyramid</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">pyramids</span><span class="o">.</span><span class="n">MotionEnergyPyramid</span><span class="p">(</span><span class="n">stimulus_vhsize</span><span class="o">=</span><span class="p">(</span><span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">),</span>
-                                             <span class="n">stimulus_fps</span><span class="o">=</span><span class="n">stimulus_fps</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">pyramid</span><span class="p">)</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">nimages</span><span class="p">,</span> <span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span> <span class="o">=</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="n">stimulus_fps</span> <span class="o">=</span> <span class="mi">24</span><span class="w">
+</span><span class="w">
+</span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">luminance_images</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">nimages</span><span class="p">,</span> <span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid" title="moten.pyramids.MotionEnergyPyramid"><span class="n">pyramid</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-class reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid" title="moten.pyramids.MotionEnergyPyramid"><span class="n">moten</span><span class="o">.</span><span class="n">pyramids</span><span class="o">.</span><span class="n">MotionEnergyPyramid</span></a><span class="p">(</span><span class="n">stimulus_vhsize</span><span class="o">=</span><span class="p">(</span><span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                                             <span class="n">stimulus_fps</span><span class="o">=</span><span class="n">stimulus_fps</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid" title="moten.pyramids.MotionEnergyPyramid"><span class="n">pyramid</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;moten.pyramids.MotionEnergyPyramid [#2530 filters (ntfq=3, nsfq=5, ndirs=8) aspect=1.778]&gt;
 </pre></div>
 </div>
 <p>With the numpy backend, <code class="docutils literal notranslate"><span class="pre">project_stimulus</span></code> works exactly as in the other
 examples and returns a NumPy array of shape <code class="docutils literal notranslate"><span class="pre">(nimages,</span> <span class="pre">nfilters)</span></code>.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">set_backend</span><span class="p">(</span><span class="s2">&quot;numpy&quot;</span><span class="p">)</span>
-<span class="n">features_numpy</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">features_numpy</span><span class="p">),</span> <span class="n">features_numpy</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;numpy.ndarray&#39;&gt; (100, 2530)
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.set_backend" title="moten.set_backend"><span class="n">set_backend</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">features_numpy</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-method reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid.project_stimulus" title="moten.pyramids.MotionEnergyPyramid.project_stimulus"><span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span></a><span class="p">(</span><span class="n">luminance_images</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">features_numpy</span><span class="p">)</span><span class="p">,</span> <span class="n">features_numpy</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;class 'numpy.ndarray'&gt; (100, 2530)
 </pre></div>
 </div>
 </section>
@@ -197,29 +194,27 @@ reordering produces tiny rounding differences, so the results agree to about
 single-precision accuracy rather than bit-for-bit. We therefore compare them
 with a <code class="docutils literal notranslate"><span class="pre">float32</span></code>-appropriate tolerance instead of the (much stricter)
 <code class="docutils literal notranslate"><span class="pre">numpy.allclose</span></code> defaults.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">features_batched</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span>
-                                                    <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
-
-<span class="n">max_abs_diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">features_numpy</span> <span class="o">-</span> <span class="n">features_batched</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Max |per-filter - batched|: </span><span class="si">{</span><span class="n">max_abs_diff</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Per-filter and batched results match (float32 tolerance):&quot;</span><span class="p">,</span>
-      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">features_numpy</span><span class="p">,</span> <span class="n">features_batched</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">))</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Max |per-filter - batched|: 9.79e-04
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">features_batched</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-method reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid.project_stimulus_batched" title="moten.pyramids.MotionEnergyPyramid.project_stimulus_batched"><span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span></a><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">max_abs_diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">features_numpy</span> <span class="o">-</span> <span class="n">features_batched</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Max |per-filter - batched|: </span><span class="si">{</span><span class="n">max_abs_diff</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Per-filter and batched results match (float32 tolerance):</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">features_numpy</span><span class="p">,</span> <span class="n">features_batched</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Max |per-filter - batched|: 0.00e+00
 Per-filter and batched results match (float32 tolerance): True
 </pre></div>
 </div>
 <p>The small discrepancy really is just floating-point rounding: running both
 methods in <code class="docutils literal notranslate"><span class="pre">float64</span></code> makes them agree to roughly machine precision.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">features_numpy_f64</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float64&quot;</span><span class="p">)</span>
-<span class="n">features_batched_f64</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span>
-                                                        <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
-                                                        <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float64&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Per-filter and batched match in float64:&quot;</span><span class="p">,</span>
-      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">features_numpy_f64</span><span class="p">,</span> <span class="n">features_batched_f64</span><span class="p">))</span>
-</pre></div>
-</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">features_numpy_f64</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-method reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid.project_stimulus" title="moten.pyramids.MotionEnergyPyramid.project_stimulus"><span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus</span></a><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">features_batched_f64</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-method reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid.project_stimulus_batched" title="moten.pyramids.MotionEnergyPyramid.project_stimulus_batched"><span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span></a><span class="p">(</span><span class="n">luminance_images</span><span class="p">,</span><span class="w">
+</span>                                                        <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span><span class="w">
+</span>                                                        <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">float64</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Per-filter and batched match in float64:</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">features_numpy_f64</span><span class="p">,</span> <span class="n">features_batched_f64</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Per-filter and batched match in float64: True
 </pre></div>
 </div>
@@ -238,48 +233,46 @@ array with <code class="docutils literal notranslate"><span class="pre">backend.
 machines without a GPU (such as the documentation build server), the call
 simply warns and keeps the current backend instead of raising. This lets the
 example run everywhere while still demonstrating the GPU API.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">gpu_backend</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;torch_cuda&quot;</span><span class="p">,</span> <span class="s2">&quot;torch_mps&quot;</span><span class="p">]:</span>
-    <span class="n">backend</span> <span class="o">=</span> <span class="n">set_backend</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">&quot;warn&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
-        <span class="n">gpu_backend</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="k">break</span>
-
-<span class="k">if</span> <span class="n">gpu_backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No GPU backend available; skipping the GPU comparison.&quot;</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using GPU backend: </span><span class="si">{</span><span class="n">gpu_backend</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-
-    <span class="c1"># Move the stimulus to the GPU.</span>
-    <span class="n">stimulus_gpu</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">)</span>
-
-    <span class="c1"># Project on the GPU (batched is recommended for speed).</span>
-    <span class="n">features_gpu</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span><span class="p">(</span><span class="n">stimulus_gpu</span><span class="p">,</span>
-                                                    <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
-
-    <span class="c1"># Bring the result back to the CPU as a NumPy array.</span>
-    <span class="n">features_gpu</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">features_gpu</span><span class="p">)</span>
-
-    <span class="c1"># Compare against the numpy reference. The GPU result is computed in</span>
-    <span class="c1"># float32, so we only expect agreement up to single precision.</span>
-    <span class="n">max_abs_diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">features_numpy</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-                                 <span class="o">-</span> <span class="n">features_gpu</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Max |numpy - </span><span class="si">{</span><span class="n">gpu_backend</span><span class="si">}</span><span class="s2">|: </span><span class="si">{</span><span class="n">max_abs_diff</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/pymoten/pymoten/moten/backend/_utils.py:59: UserWarning: Setting backend to torch_cuda failed: PyTorch not installed.. Falling back to numpy backend.
-  warnings.warn(f&quot;Setting backend to {backend} failed: {str(error)}. &quot;
-/home/runner/work/pymoten/pymoten/moten/backend/_utils.py:59: UserWarning: Setting backend to torch_mps failed: No module named &#39;torch&#39;. Falling back to numpy backend.
-  warnings.warn(f&quot;Setting backend to {backend} failed: {str(error)}. &quot;
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">gpu_backend</span> <span class="o">=</span> <span class="kc">None</span><span class="w">
+</span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">torch_cuda</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">torch_mps</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <span class="n">backend</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.set_backend" title="moten.set_backend"><span class="n">set_backend</span></a><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">warn</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span><span class="w">
+</span>        <span class="n">gpu_backend</span> <span class="o">=</span> <span class="n">name</span><span class="w">
+</span>        <span class="k">break</span><span class="w">
+</span><span class="w">
+</span><span class="k">if</span> <span class="n">gpu_backend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">No GPU backend available; skipping the GPU comparison.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">else</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Using GPU backend: </span><span class="si">{</span><span class="n">gpu_backend</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Move the stimulus to the GPU.</span><span class="w">
+</span>    <span class="n">stimulus_gpu</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">luminance_images</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Project on the GPU (batched is recommended for speed).</span><span class="w">
+</span>    <span class="n">features_gpu</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-pyramids sphx-glr-backref-type-py-method reference internal" href="../../autodoc/moten.pyramids.html#moten.pyramids.MotionEnergyPyramid.project_stimulus_batched" title="moten.pyramids.MotionEnergyPyramid.project_stimulus_batched"><span class="n">pyramid</span><span class="o">.</span><span class="n">project_stimulus_batched</span></a><span class="p">(</span><span class="n">stimulus_gpu</span><span class="p">,</span><span class="w">
+</span>                                                    <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Bring the result back to the CPU as a NumPy array.</span><span class="w">
+</span>    <span class="n">features_gpu</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">features_gpu</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="c1"># Compare against the numpy reference. The GPU result is computed in</span><span class="w">
+</span>    <span class="c1"># float32, so we only expect agreement up to single precision.</span><span class="w">
+</span>    <span class="n">max_abs_diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">features_numpy</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="w">
+</span>                                 <span class="o">-</span> <span class="n">features_gpu</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Max |numpy - </span><span class="si">{</span><span class="n">gpu_backend</span><span class="si">}</span><span class="s2">|: </span><span class="si">{</span><span class="n">max_abs_diff</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/pymoten/pymoten/moten/backend/_utils.py:65: UserWarning: Setting backend to torch_cuda failed: PyTorch not installed.. Falling back to numpy backend.
+  warnings.warn(f"Setting backend to {backend} failed: {str(error)}. "
+/home/runner/work/pymoten/pymoten/moten/backend/_utils.py:65: UserWarning: Setting backend to torch_mps failed: No module named 'torch'. Falling back to numpy backend.
+  warnings.warn(f"Setting backend to {backend} failed: {str(error)}. "
 No GPU backend available; skipping the GPU comparison.
 </pre></div>
 </div>
 <p>Always reset the backend to numpy when you are done, so that other code is not
 affected by the global backend setting.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">set_backend</span><span class="p">(</span><span class="s2">&quot;numpy&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;module &#39;moten.backend.numpy&#39; from &#39;/home/runner/work/pymoten/pymoten/moten/backend/numpy.py&#39;&gt;
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-moten sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.html#moten.set_backend" title="moten.set_backend"><span class="n">set_backend</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;module 'moten.backend.numpy' from '/home/runner/work/pymoten/pymoten/moten/backend/numpy.py'&gt;
 </pre></div>
 </div>
 </section>
@@ -289,21 +282,20 @@ affected by the global backend setting.</p>
 <a class="reference internal" href="../../autodoc/moten.backend.html#moten.backend.benchmark" title="moten.backend.benchmark"><code class="xref py py-func docutils literal notranslate"><span class="pre">moten.backend.benchmark()</span></code></a>, that times the per-filter and batched
 projections on one or all backends. It is handy for checking how much speed-up
 a GPU gives on your own hardware.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">moten.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">benchmark</span>
-
-<span class="n">results</span> <span class="o">=</span> <span class="n">benchmark</span><span class="p">(</span><span class="s2">&quot;numpy&quot;</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">vdim</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">hdim</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
-<span class="n">numpy_result</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">&quot;numpy&quot;</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;numpy per-filter: </span><span class="si">{</span><span class="n">numpy_result</span><span class="p">[</span><span class="s1">&#39;duration_seconds&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;numpy batched:    </span><span class="si">{</span><span class="n">numpy_result</span><span class="p">[</span><span class="s1">&#39;duration_batched_seconds&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>numpy per-filter: 1.868s
-numpy batched:    1.545s
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">moten</span><span class="nn">.</span><span class="nn">backend</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-moten-backend sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.backend.html#moten.backend.benchmark" title="moten.backend.benchmark"><span class="n">benchmark</span></a><span class="w">
+</span><span class="w">
+</span><span class="n">results</span> <span class="o">=</span> <a class="sphx-glr-backref-module-moten-backend sphx-glr-backref-type-py-function reference internal" href="../../autodoc/moten.backend.html#moten.backend.benchmark" title="moten.backend.benchmark"><span class="n">benchmark</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">vdim</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">hdim</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span><span class="w">
+</span><span class="n">numpy_result</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">numpy</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">numpy per-filter: </span><span class="si">{</span><span class="n">numpy_result</span><span class="p">[</span><span class="s1">'</span><span class="s1">duration_seconds</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">numpy batched:    </span><span class="si">{</span><span class="n">numpy_result</span><span class="p">[</span><span class="s1">'</span><span class="s1">duration_batched_seconds</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>numpy per-filter: 0.065s
+numpy batched:    0.049s
 </pre></div>
 </div>
 <p>Calling <code class="docutils literal notranslate"><span class="pre">benchmark()</span></code> with no arguments times every available backend, so on
 a machine with a GPU you can directly compare CPU and GPU timings.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 14.673 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.562 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-introduction-demo-backends-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/29431a632daf94057c3d787b24ca1d7f/demo_backends.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">demo_backends.ipynb</span></code></a></p>

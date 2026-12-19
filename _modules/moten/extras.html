@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -109,8 +109,8 @@
            <div itemprop="articleBody">
              
   <h1>Source code for moten.extras</h1><div class="highlight"><pre>
-<span></span><span class="sd">&#39;&#39;&#39;Compute total motion energy from greyscale videos.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span></span><span class="sd">'''Compute total motion energy from greyscale videos.</span>
+<span class="sd">'''</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">moten.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">iterator_func</span><span class="p">,</span>
@@ -128,13 +128,13 @@
 <a class="viewcode-back" href="../../autodoc/moten.extras.html#moten.extras.process_motion_energy_from_files">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">process_motion_energy_from_files</span><span class="p">(</span><span class="n">filenames</span><span class="p">,</span>
                                      <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                                     <span class="n">nimages</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span>
+                                     <span class="n">nimages</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">),</span>
                                      <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-                                     <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">,</span>
+                                     <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">,</span>
                                      <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                                      <span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    '''</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">moten.io</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">filenames</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
         <span class="n">filenames</span> <span class="o">=</span> <span class="p">[</span><span class="n">filenames</span><span class="p">]</span>
@@ -162,8 +162,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">pixbypix_covariance_from_frames_generator</span><span class="p">(</span><span class="n">data_generator</span><span class="p">,</span>
                                               <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
                                               <span class="n">output_nonlinearity</span><span class="o">=</span><span class="n">pointwise_square</span><span class="p">,</span>
-                                              <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Compute the pixel-by-pixel covariance from a video frame generator in batches.</span>
+                                              <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Compute the pixel-by-pixel covariance from a video frame generator in batches.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -177,11 +177,11 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import moten</span>
-<span class="sd">    &gt;&gt;&gt; video_file = &#39;http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4&#39;</span>
+<span class="sd">    &gt;&gt;&gt; video_file = 'http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4'</span>
 <span class="sd">    &gt;&gt;&gt; small_size = (36, 64)  # downsample to (vdim, hdim) 16:9 aspect ratio</span>
 <span class="sd">    &gt;&gt;&gt; fdiffgen = moten.io.generate_frame_difference_from_greyvideo(video_file, size=small_size, nimages=333)</span>
 <span class="sd">    &gt;&gt;&gt; nimages, XTX = moten.extras.pixbypix_covariance_from_frames_generator(fdiffgen) # doctest: +SKIP</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="n">first_frame</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">data_generator</span><span class="p">)</span>
 
     <span class="n">vdim</span><span class="p">,</span> <span class="n">hdim</span> <span class="o">=</span> <span class="n">first_frame</span><span class="o">.</span><span class="n">shape</span>
@@ -192,11 +192,11 @@
     <span class="n">nframes</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">if</span> <span class="n">with_tqdm</span><span class="p">:</span>
-        <span class="n">pbar</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">&#39;Computing pixel-by-pixel covariance (p=</span><span class="si">%i</span><span class="s1">)&#39;</span><span class="o">%</span><span class="n">npixels</span><span class="p">,</span>
+        <span class="n">pbar</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">desc</span><span class="o">=</span><span class="s1">'Computing pixel-by-pixel covariance (p=</span><span class="si">%i</span><span class="s1">)'</span><span class="o">%</span><span class="n">npixels</span><span class="p">,</span>
                     <span class="n">total</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-                    <span class="n">unit</span><span class="o">=</span><span class="s1">&#39;[frames]&#39;</span><span class="p">)</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="s1">'[frames]'</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Computing pixel-by-pixel covariance (p=</span><span class="si">%i</span><span class="s1">)...&#39;</span><span class="o">%</span><span class="n">npixels</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Computing pixel-by-pixel covariance (p=</span><span class="si">%i</span><span class="s1">)...'</span><span class="o">%</span><span class="n">npixels</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 
     <span class="n">RUN</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">while</span> <span class="n">RUN</span><span class="p">:</span>
@@ -212,7 +212,7 @@
             <span class="k">if</span> <span class="n">with_tqdm</span><span class="p">:</span>
                 <span class="n">pbar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">batch_frame_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 
             <span class="n">nframes</span> <span class="o">+=</span> <span class="n">batch_frame_idx</span> <span class="o">+</span> <span class="mi">1</span>
             <span class="n">XTX</span> <span class="o">+=</span> <span class="n">framediff_buffer</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">framediff_buffer</span>
@@ -220,7 +220,7 @@
     <span class="k">if</span> <span class="n">with_tqdm</span><span class="p">:</span>
         <span class="n">pbar</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Finished #</span><span class="si">%i</span><span class="s1"> frames&#39;</span><span class="o">%</span><span class="n">nframes</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Finished #</span><span class="si">%i</span><span class="s1"> frames'</span><span class="o">%</span><span class="n">nframes</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">nframes</span><span class="p">,</span> <span class="n">XTX</span></div>
 
@@ -229,7 +229,7 @@
 <div class="viewcode-block" id="StimulusTotalMotionEnergy">
 <a class="viewcode-back" href="../../autodoc/moten.extras.html#moten.extras.StimulusTotalMotionEnergy">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StimulusTotalMotionEnergy</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Compute the principal components of the total motion energy.</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">'''Compute the principal components of the total motion energy.</span>
 
 <span class="sd">    Total motion energy is defined as the squared difference</span>
 <span class="sd">    between the previous and current frame. The pixel-by-pixel</span>
@@ -278,24 +278,24 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import moten.extras</span>
-<span class="sd">    &gt;&gt;&gt; video_file = &#39;http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4&#39;</span>
+<span class="sd">    &gt;&gt;&gt; video_file = 'http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4'</span>
 <span class="sd">    &gt;&gt;&gt; small_size = (36, 64) # (vdim, hdim)</span>
 <span class="sd">    &gt;&gt;&gt; totalmoten = moten.extras.StimulusTotalMotionEnergy(video_file, small_size, nimages=300)</span>
 <span class="sd">    &gt;&gt;&gt; totalmoten.compute_pixel_by_pixel_covariance()</span>
 <span class="sd">    &gt;&gt;&gt; totalmoten.compute_spatial_pcs(npcs=10)</span>
 <span class="sd">    &gt;&gt;&gt; totalmoten.compute_temporal_pcs()</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="n">video_file</span><span class="p">,</span>
                  <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">nimages</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">),</span>
+                 <span class="n">nimages</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">),</span>
                  <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
                  <span class="n">output_nonlinearity</span><span class="o">=</span><span class="n">pointwise_square</span><span class="p">,</span>
-                 <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">,</span>
+                 <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">,</span>
                  <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="n">mask</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">size</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="o">=</span> <span class="n">dtype</span>
@@ -307,9 +307,9 @@
 <div class="viewcode-block" id="StimulusTotalMotionEnergy.get_frame_difference_generator">
 <a class="viewcode-back" href="../../autodoc/moten.extras.html#moten.extras.StimulusTotalMotionEnergy.get_frame_difference_generator">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_frame_difference_generator</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;Return a video buffer that generates the difference between</span>
+<span class="w">        </span><span class="sd">'''Return a video buffer that generates the difference between</span>
 <span class="sd">        the previous and the current frame.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">moten.io</span>
         <span class="n">generator</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">generate_frame_difference_from_greyvideo</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">video_file</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nimages</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
@@ -325,7 +325,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_pixel_by_pixel_covariance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                                           <span class="n">generator</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                                           <span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;Compute the pixel-by-pixel covariance of the total energy video.</span>
+<span class="w">        </span><span class="sd">'''Compute the pixel-by-pixel covariance of the total energy video.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -346,7 +346,7 @@
 <span class="sd">            Defaults to the total number of frames in the video.</span>
 <span class="sd">        npixels : int</span>
 <span class="sd">            Total number of pixels in the video (after downsampling).</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
         <span class="k">if</span> <span class="n">generator</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># allow the user to provide their own frame difference generator</span>
@@ -363,7 +363,7 @@
 <div class="viewcode-block" id="StimulusTotalMotionEnergy.compute_spatial_pcs">
 <a class="viewcode-back" href="../../autodoc/moten.extras.html#moten.extras.StimulusTotalMotionEnergy.compute_spatial_pcs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_spatial_pcs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">npcs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;Compute the principal components from the pixel-by-pixel total energy covariance matrix.</span>
+<span class="w">        </span><span class="sd">'''Compute the principal components from the pixel-by-pixel total energy covariance matrix.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -374,7 +374,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        decomposition_spatial_pcs : np.ndarray, (npixels, npcs)</span>
 <span class="sd">        decomposition_eigenvalues : np.ndarray</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">linalg</span>
 
         <span class="k">if</span> <span class="n">npcs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -398,7 +398,7 @@
 <div class="viewcode-block" id="StimulusTotalMotionEnergy.compute_temporal_pcs">
 <a class="viewcode-back" href="../../autodoc/moten.extras.html#moten.extras.StimulusTotalMotionEnergy.compute_temporal_pcs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_temporal_pcs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">skip_first</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;Extract the temporal principal components of the total motion energy.</span>
+<span class="w">        </span><span class="sd">'''Extract the temporal principal components of the total motion energy.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -414,22 +414,22 @@
 <span class="sd">        ----------</span>
 <span class="sd">        decomposition_temporal_pcs : list, (ntimepoints, npcs)</span>
 <span class="sd">            The temporal compoonents are scaled by their singular values (:math:`US`).</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
         <span class="k">if</span> <span class="n">generator</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># allow the user to provide their own frame difference generator</span>
             <span class="n">generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_frame_difference_generator</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">skip_first</span><span class="p">:</span>
-            <span class="c1"># drop the first frame b/c the difference is with 0&#39;s</span>
+            <span class="c1"># drop the first frame b/c the difference is with 0's</span>
             <span class="c1"># and so projection is with itself</span>
             <span class="nb">next</span><span class="p">(</span><span class="n">generator</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">decomposition_temporal_pcs</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="c1">## TODO: batch for faster performance</span>
         <span class="k">for</span> <span class="n">frame_diff</span> <span class="ow">in</span> <span class="n">iterator_func</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span>
-                                             <span class="s1">&#39;projecting stimuli&#39;</span><span class="p">,</span>
-                                             <span class="n">unit</span><span class="o">=</span><span class="s1">&#39;[frames]&#39;</span><span class="p">):</span>
+                                             <span class="s1">'projecting stimuli'</span><span class="p">,</span>
+                                             <span class="n">unit</span><span class="o">=</span><span class="s1">'[frames]'</span><span class="p">):</span>
             <span class="c1"># flatten and square</span>
             <span class="n">frame_diff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_nonlinearity</span><span class="p">(</span><span class="n">frame_diff</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
             <span class="n">projection</span> <span class="o">=</span> <span class="n">frame_diff</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">decomposition_spatial_pcs</span>

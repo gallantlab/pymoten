@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -109,8 +109,8 @@
            <div itemprop="articleBody">
              
   <h1>Source code for moten.colorspace</h1><div class="highlight"><pre>
-<span></span><span class="sd">&#39;&#39;&#39;Code to convert RGB to other color spaces</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span></span><span class="sd">'''Code to convert RGB to other color spaces</span>
+<span class="sd">'''</span>
 <span class="c1">#</span>
 <span class="c1"># Color transformations from</span>
 <span class="c1"># /auto/k1/shinji/matlab/colorspace/colorspace2.m</span>
@@ -132,7 +132,7 @@
 <div class="viewcode-block" id="rgb2lab">
 <a class="viewcode-back" href="../../autodoc/moten.colorspace.html#moten.colorspace.rgb2lab">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rgb2lab</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Convert RGB to CIE LAB color space **in-place**</span>
+<span class="w">    </span><span class="sd">'''Convert RGB to CIE LAB color space **in-place**</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -144,7 +144,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    LAB : 3D numpy float array</span>
 <span class="sd">        The CIE LAB representation in the image.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">WhitePoint</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="mf">0.95047</span><span class="p">,</span><span class="mf">1.0</span><span class="p">,</span><span class="mf">1.08883</span><span class="p">])</span>
     <span class="c1"># Convert image to XYZ</span>
@@ -166,7 +166,7 @@
 <div class="viewcode-block" id="rgb2lch">
 <a class="viewcode-back" href="../../autodoc/moten.colorspace.html#moten.colorspace.rgb2lch">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rgb2lch</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Convert RGB to CIE LCH color space **in-place**</span>
+<span class="w">    </span><span class="sd">'''Convert RGB to CIE LCH color space **in-place**</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -178,7 +178,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    LCH : 3D numpy float array</span>
 <span class="sd">        The CIE LCH representation in the image.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">image</span> <span class="o">=</span> <span class="n">rgb2lab</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
     <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">image</span><span class="p">[:,:,</span><span class="mi">2</span><span class="p">],</span><span class="n">image</span><span class="p">[:,:,</span><span class="mi">1</span><span class="p">])</span>
@@ -192,7 +192,7 @@
 <div class="viewcode-block" id="rgb2xyz">
 <a class="viewcode-back" href="../../autodoc/moten.colorspace.html#moten.colorspace.rgb2xyz">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rgb2xyz</span><span class="p">(</span><span class="n">image</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Convert RGB to CIE XYZ color space **in-place**</span>
+<span class="w">    </span><span class="sd">'''Convert RGB to CIE XYZ color space **in-place**</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -204,7 +204,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    LAB : 3D numpy float array</span>
 <span class="sd">        The CIE XYZ representation in the image.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="c1"># % Undo gamma correction</span>
     <span class="n">R</span> <span class="o">=</span> <span class="n">_invgammacorrection</span><span class="p">(</span><span class="n">image</span><span class="p">[:,:,</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">G</span> <span class="o">=</span> <span class="n">_invgammacorrection</span><span class="p">(</span><span class="n">image</span><span class="p">[:,:,</span><span class="mi">1</span><span class="p">])</span>
@@ -222,8 +222,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_ff</span><span class="p">(</span><span class="n">Y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Obscure helper function</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''Obscure helper function</span>
+<span class="sd">    '''</span>
     <span class="n">fY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">Y</span><span class="o">**</span><span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="mf">3.</span><span class="p">))</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">Y</span> <span class="o">&lt;</span> <span class="mf">0.008856</span>
     <span class="n">fY</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">Y</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="mf">7.787</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mf">4.</span><span class="o">/</span><span class="mf">29.</span><span class="p">)</span>
@@ -231,8 +231,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_invgammacorrection</span><span class="p">(</span><span class="n">Rp</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    '''</span>
     <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(((</span><span class="n">Rp</span> <span class="o">+</span> <span class="mf">0.055</span><span class="p">)</span><span class="o">/</span><span class="mf">1.055</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mf">2.4</span><span class="p">))</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">Rp</span> <span class="o">&lt;</span> <span class="mf">0.04045</span>
     <span class="n">R</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">Rp</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">/</span> <span class="mf">12.92</span>
@@ -240,8 +240,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_gamma_correct</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Do not use unless you know what you&#39;re doing</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Do not use unless you know what you're doing</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">gamma</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">image</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&gt;=</span> <span class="n">image</span><span class="o">.</span><span class="n">max</span><span class="p">()):</span>
             <span class="n">image</span> <span class="o">/=</span> <span class="mf">255.</span>
@@ -249,7 +249,7 @@
     <span class="k">return</span> <span class="n">image</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="k">pass</span>
 </pre></div>
 

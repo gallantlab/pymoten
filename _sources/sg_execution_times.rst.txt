@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:46.490** total execution time for 6 files **from all galleries**:
+**00:07.345** total execution time for 7 files **from all galleries**:
 
 .. container::
 
@@ -32,21 +32,24 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_auto_examples_introduction_demo_batching.py` (``../../examples/introduction/demo_batching.py``)
-     - 00:15.065
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_introduction_demo_backends.py` (``../../examples/introduction/demo_backends.py``)
-     - 00:14.673
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_introduction_demo_example.py` (``../../examples/introduction/demo_example.py``)
-     - 00:12.287
+   * - :ref:`sphx_glr_auto_examples_introduction_demo_visualize_features.py` (``../../examples/introduction/demo_visualize_features.py``)
+     - 00:02.447
      - 0.0
    * - :ref:`sphx_glr_auto_examples_introduction_demo_show_filters.py` (``../../examples/introduction/demo_show_filters.py``)
-     - 00:02.998
+     - 00:01.555
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_introduction_demo_example.py` (``../../examples/introduction/demo_example.py``)
+     - 00:01.020
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_introduction_demo_batching.py` (``../../examples/introduction/demo_batching.py``)
+     - 00:00.992
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_introduction_demo_backends.py` (``../../examples/introduction/demo_backends.py``)
+     - 00:00.562
      - 0.0
    * - :ref:`sphx_glr_auto_examples_introduction_demo_gabor_filters.py` (``../../examples/introduction/demo_gabor_filters.py``)
-     - 00:00.950
+     - 00:00.483
      - 0.0
    * - :ref:`sphx_glr_auto_examples_introduction_demo_image_coordinates.py` (``../../examples/introduction/demo_image_coordinates.py``)
-     - 00:00.517
+     - 00:00.285
      - 0.0

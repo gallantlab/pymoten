@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -123,6 +123,103 @@
 <dt class="sig sig-object py" id="moten.viz.plot_3dgabor_array">
 <span class="sig-prename descclassname"><span class="pre">moten.viz.</span></span><span class="sig-name descname"><span class="pre">plot_3dgabor_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gabor_video</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/viz.html#plot_3dgabor_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.viz.plot_3dgabor_array" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.viz.plot_moten_value_movie">
+<span class="sig-prename descclassname"><span class="pre">moten.viz.</span></span><span class="sig-name descname"><span class="pre">plot_moten_value_movie</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(5,</span> <span class="pre">5)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/viz.html#plot_moten_value_movie"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.viz.plot_moten_value_movie" title="Link to this definition"></a></dt>
+<dd><p>Make a colorized animation of motion energy features overlaid on a stimulus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>images</strong> (<em>array</em>) – Stack of images, <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">vdim,</span> <span class="pre">hdim)</span></code> or <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">vdim,</span> <span class="pre">hdim,</span> <span class="pre">c)</span></code>,
+in a format that can be displayed by <code class="docutils literal notranslate"><span class="pre">plt.imshow()</span></code>.</p></li>
+<li><p><strong>feature_values</strong> (<em>array</em>) – <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">features)</span></code> array of motion energy feature values.</p></li>
+<li><p><strong>params</strong> (<em>dict</em>) – Dictionary of parameters used to compute the motion energy features
+(e.g. <code class="docutils literal notranslate"><span class="pre">pyramid.parameters</span></code>).</p></li>
+<li><p><strong>figsize</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Size of figure in inches.</p></li>
+<li><p><strong>**kwargs</strong> – Additional keyword arguments passed to <a class="reference internal" href="#moten.viz.plot_moten_values" title="moten.viz.plot_moten_values"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_moten_values()</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">ax</span></code> and <code class="docutils literal notranslate"><span class="pre">groups</span></code> are managed internally and cannot be passed.
+If <code class="docutils literal notranslate"><span class="pre">vmin</span></code> and/or <code class="docutils literal notranslate"><span class="pre">vmax</span></code> are omitted or <code class="docutils literal notranslate"><span class="pre">None</span></code>, they default to
+<code class="docutils literal notranslate"><span class="pre">±max(abs(feature_values))</span></code> computed across all frames for
+consistent color scaling across time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>anim</strong> – Animation object that can be saved (e.g. <code class="docutils literal notranslate"><span class="pre">anim.save('out.mp4')</span></code>)
+or rendered in a notebook (e.g. <code class="docutils literal notranslate"><span class="pre">HTML(anim.to_html5_video())</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matplotlib.animation.FuncAnimation</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Good tutorial, fancy extras: <a class="reference external" href="https://alexgude.com/blog/matplotlib-blitting-supernova/">https://alexgude.com/blog/matplotlib-blitting-supernova/</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.viz.plot_moten_values">
+<span class="sig-prename descclassname"><span class="pre">moten.viz.</span></span><span class="sig-name descname"><span class="pre">plot_moten_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marker_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lw_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_overlay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.11</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0.11</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0.11)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg_alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combine_ori_fn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">max&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tf_to_show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sf_to_show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/viz.html#plot_moten_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.viz.plot_moten_values" title="Link to this definition"></a></dt>
+<dd><p>Display short lines at location/orientation/scale of Gabor wavelet channels.</p>
+<p>A simplified visualization of Gabor motion energy features. Each color represents
+a different temporal frequency (originally, r = 0 hz, g = 2 hz, b = 4 hz). For
+other motion energy filters, different visualizations will be needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature_values</strong> (<em>1D array</em>) – One value for each Gabor wavelet channel to plot.</p></li>
+<li><p><strong>params</strong> (<em>dict</em>) – Parameters used to compute the motion energy features;
+easiest to use <code class="docutils literal notranslate"><span class="pre">pyramid.parameters</span></code> used to compute features.</p></li>
+<li><p><strong>vmin</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Minimum value for color mapping. If None, defaults to
+<code class="docutils literal notranslate"><span class="pre">-max(abs(feature_values))</span></code>. In multi-temporal-frequency RGB mode,
+line opacity is proportional to deviation from the midpoint <code class="docutils literal notranslate"><span class="pre">0.5</span></code>
+after normalization, which assumes symmetric <code class="docutils literal notranslate"><span class="pre">vmin</span></code> / <code class="docutils literal notranslate"><span class="pre">vmax</span></code>
+around zero.</p></li>
+<li><p><strong>vmax</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Maximum value for color mapping. If None, defaults to
+<code class="docutils literal notranslate"><span class="pre">+max(abs(feature_values))</span></code>.</p></li>
+<li><p><strong>cmap</strong> (<em>str</em><em> or </em><em>matplotlib.colors.Colormap</em><em>, </em><em>optional</em>) – Colormap (for plots of single temporal frequencies only).</p></li>
+<li><p><strong>marker_scale</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Scaling from spatial envelope for size of dots (sf=0 filters).</p></li>
+<li><p><strong>line_scale</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Scaling from spatial envelope for length of lines.</p></li>
+<li><p><strong>lw_dict</strong> (<em>dict</em><em>, </em><em>optional</em>) – Dict mapping each non-zero spatial frequency to line width.
+Defaults to thicker lines for lower spatial frequencies,
+but results of defaults are not optimal for all plot sizes.</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axis into which to plot. If None, new figure and axis are created.</p></li>
+<li><p><strong>figsize</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Figure size passed to matplotlib figure creation.</p></li>
+<li><p><strong>is_overlay</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether plot is meant as an overlay for an image or movie frame.
+When True, the axes patch uses <code class="docutils literal notranslate"><span class="pre">bg_alpha</span></code> (and if a new figure
+was created, the figure patch is made transparent).</p></li>
+<li><p><strong>bg_col</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Axes background color.</p></li>
+<li><p><strong>bg_alpha</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Axes background alpha when <code class="docutils literal notranslate"><span class="pre">is_overlay=True</span></code>.</p></li>
+<li><p><strong>groups</strong> (<em>list</em><em> of </em><em>matplotlib artists</em><em>, </em><em>optional</em>) – Used for animations. If passed in, function updates colors
+in a list of matplotlib artists rather than creating new lines.</p></li>
+<li><p><strong>combine_ori_fn</strong> (<em>callable</em><em>, </em><em>optional</em>) – Function to combine raw values that would occupy the same line
+(i.e. motion in opposite directions, 180 degrees apart) prior to
+color normalization.</p></li>
+<li><p><strong>tf_to_show</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Value for which temporal frequency to show, if only one temporal
+frequency is desired. Must match one of the temporal frequencies
+of the filters.</p></li>
+<li><p><strong>sf_to_show</strong> (<em>scalar</em><em>, </em><em>optional</em>) – Same as <code class="docutils literal notranslate"><span class="pre">tf_to_show</span></code>, but for spatial frequencies. Both of these
+selection criteria can be applied simultaneously to show
+e.g. only values of high spatial and temporal frequency Gabors.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>groups</strong> – List of matplotlib <code class="docutils literal notranslate"><span class="pre">PathCollection</span></code> and <code class="docutils literal notranslate"><span class="pre">LineCollection</span></code> artists
+created (or updated) for each spatial frequency.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of matplotlib artists</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>As they are currently computed, Gabor wavelets are not normalized across
+different scales and spatial frequencies. This means that large /
+low-frequency Gabor wavelets computed from an image generally have much
+larger values than small / high-frequency Gabor wavelets. Thus, for
+purposes of visualizing Gabor wavelets of different scales computed for
+the same image, it is currently a good idea to normalize the values in
+different channels in some way. For example, you can take the Z score
+across time and clip outliers (say, &gt; 4.5).</p>
+</dd></dl>
 
 </section>
 

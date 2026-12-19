@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -109,10 +109,10 @@
            <div itemprop="articleBody">
              
   <h1>Source code for moten.backend.numpy</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;The &quot;numpy&quot; CPU backend, based on NumPy.</span>
+<span></span><span class="sd">"""The "numpy" CPU backend, based on NumPy.</span>
 
-<span class="sd">To use this backend, call ``moten.backend.set_backend(&quot;numpy&quot;)``.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">To use this backend, call ``moten.backend.set_backend("numpy")``.</span>
+<span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="k">try</span><span class="p">:</span>
@@ -123,7 +123,7 @@
 
 <span class="c1">###############################################################################</span>
 
-<span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;numpy&quot;</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"numpy"</span>
 
 <span class="c1"># Constants</span>
 <span class="n">pi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
@@ -137,6 +137,7 @@
 <span class="n">cos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span>
 <span class="n">exp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span>
 <span class="n">sqrt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span>
+<span class="n">hypot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span>
 <span class="n">log</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span>
 <span class="nb">abs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span>
 <span class="n">real</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real</span>
@@ -144,13 +145,53 @@
 <span class="n">mod</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span>
 
 <span class="c1"># Array creation</span>
-<span class="n">zeros</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span>
-<span class="n">zeros_like</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span>
-<span class="n">asarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span>
-<span class="n">arange</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span>
-<span class="n">linspace</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span>
-<span class="n">meshgrid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span>
 <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span>
+
+
+<div class="viewcode-block" id="zeros">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.zeros">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a new array filled with zeros (``device`` ignored on CPU)."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="zeros_like">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.zeros_like">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">zeros_like</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return an array of zeros with the same shape and type as input."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="asarray">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.asarray">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert input to a NumPy ndarray (``device`` ignored on CPU)."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="arange">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.arange">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">arange</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return evenly spaced values within a given interval."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="linspace">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.linspace">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">linspace</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return evenly spaced numbers over a specified interval."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span>
+        <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span> <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dtype</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">meshgrid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span>
 
 <span class="c1"># Array operations</span>
 <span class="n">prod</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span>
@@ -162,12 +203,13 @@
 <span class="n">stack</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span>
 <span class="n">matmul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matmul</span>
 <span class="n">diag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span>
+<span class="n">where</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span>
 
 
 <div class="viewcode-block" id="column_stack">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.column_stack">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">column_stack</span><span class="p">(</span><span class="n">arrays</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Stack 1-D arrays as columns into a 2-D array.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Stack 1-D arrays as columns into a 2-D array."""</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="n">arrays</span><span class="p">)</span></div>
 
 
@@ -175,7 +217,7 @@
 <div class="viewcode-block" id="to_numpy">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.to_numpy">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">to_numpy</span><span class="p">(</span><span class="n">array</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert array to numpy. Identity for numpy backend.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert array to numpy. Identity for numpy backend."""</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">)</span></div>
 
 
@@ -183,10 +225,134 @@
 <div class="viewcode-block" id="eigh">
 <a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.eigh">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">eigh</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Symmetric eigenvalue decomposition.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Symmetric eigenvalue decomposition."""</span>
     <span class="k">if</span> <span class="n">_has_scipy</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">scipy_linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ascontiguousarray">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.ascontiguousarray">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ascontiguousarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a contiguous array in memory (``device`` ignored on CPU)."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="flip">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.flip">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">flip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reverse the order of elements along the given axis."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">flip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="synchronize">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.synchronize">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">synchronize</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Synchronize asynchronous device execution (no-op on CPU)."""</span>
+    <span class="k">pass</span></div>
+
+
+
+<span class="c1"># Target ~4 MB (512K float64 elements) per sliding-window chunk to stay</span>
+<span class="c1"># cache-resident without allocating large temporary im2col buffers.</span>
+<span class="n">_CORR_CHUNK_ELEMENTS</span> <span class="o">=</span> <span class="mi">512</span> <span class="o">*</span> <span class="mi">1024</span>
+
+
+<div class="viewcode-block" id="correlate1d_valid">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.correlate1d_valid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">correlate1d_valid</span><span class="p">(</span><span class="n">padded_signals</span><span class="p">,</span> <span class="n">kernels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute valid 1-D cross-correlation between signals and kernels.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    padded_signals : ndarray of shape (n_padded, n_signals)</span>
+<span class="sd">        Input time series with ``n_padded = n_valid + kernel_width - 1``.</span>
+<span class="sd">    kernels : ndarray of shape (n_kernels, kernel_width)</span>
+<span class="sd">        Temporal correlation kernels.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    output : ndarray of shape (n_valid, n_kernels, n_signals)</span>
+<span class="sd">        Cross-correlation values where</span>
+<span class="sd">        ``output[t, k, s] = sum_j padded_signals[t + j, s] * kernels[k, j]``.</span>
+<span class="sd">    """</span>
+    <span class="n">n_padded</span><span class="p">,</span> <span class="n">n_signals</span> <span class="o">=</span> <span class="n">padded_signals</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">n_kernels</span><span class="p">,</span> <span class="n">kernel_width</span> <span class="o">=</span> <span class="n">kernels</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">if</span> <span class="n">kernel_width</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_padded</span><span class="p">,</span> <span class="n">n_kernels</span><span class="p">,</span> <span class="n">n_signals</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="n">n_valid</span> <span class="o">=</span> <span class="n">n_padded</span> <span class="o">-</span> <span class="n">kernel_width</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n_valid</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">n_signals</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">n_kernels</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">max</span><span class="p">(</span><span class="n">n_valid</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">n_kernels</span><span class="p">,</span> <span class="n">n_signals</span><span class="p">),</span>
+                        <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kernel_width</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">kernels_0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">kernels</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">padded_signals</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="n">kernels_0</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>
+
+    <span class="n">kernels_t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">kernels</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n_valid</span><span class="p">,</span> <span class="n">n_kernels</span><span class="p">,</span> <span class="n">n_signals</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">chunk_frames</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">_CORR_CHUNK_ELEMENTS</span> <span class="o">//</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_signals</span> <span class="o">*</span> <span class="n">kernel_width</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_valid</span><span class="p">,</span> <span class="n">chunk_frames</span><span class="p">):</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk_frames</span><span class="p">,</span> <span class="n">n_valid</span><span class="p">)</span>
+        <span class="n">chunk_len</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">padded_signals</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span> <span class="o">+</span> <span class="n">kernel_width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="c1"># sliding_window_view over axis=0 gives shape (chunk_len, n_signals, kernel_width)</span>
+        <span class="n">windows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">stride_tricks</span><span class="o">.</span><span class="n">sliding_window_view</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">kernel_width</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">windows_2d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">chunk_len</span> <span class="o">*</span> <span class="n">n_signals</span><span class="p">,</span> <span class="n">kernel_width</span><span class="p">)</span>
+        <span class="n">corr</span> <span class="o">=</span> <span class="p">(</span><span class="n">windows_2d</span> <span class="o">@</span> <span class="n">kernels_t</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">chunk_len</span><span class="p">,</span> <span class="n">n_signals</span><span class="p">,</span> <span class="n">n_kernels</span><span class="p">)</span>
+        <span class="n">output</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span> <span class="o">=</span> <span class="n">corr</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">output</span></div>
+
+
+
+<div class="viewcode-block" id="correlate1d_paired_valid">
+<a class="viewcode-back" href="../../../autodoc/moten.backend.numpy.html#moten.backend.numpy.correlate1d_paired_valid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">correlate1d_paired_valid</span><span class="p">(</span><span class="n">padded_signals</span><span class="p">,</span> <span class="n">kernels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute elementwise valid 1-D cross-correlation for paired signals/kernels.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    padded_signals : ndarray of shape (n_padded, n_pairs)</span>
+<span class="sd">        Input time series with ``n_padded = n_valid + kernel_width - 1``.</span>
+<span class="sd">    kernels : ndarray of shape (n_pairs, kernel_width)</span>
+<span class="sd">        One temporal kernel per signal column.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    output : ndarray of shape (n_valid, n_pairs)</span>
+<span class="sd">        Cross-correlation values where</span>
+<span class="sd">        ``output[t, m] = sum_j padded_signals[t + j, m] * kernels[m, j]``.</span>
+<span class="sd">    """</span>
+    <span class="n">n_padded</span><span class="p">,</span> <span class="n">n_pairs</span> <span class="o">=</span> <span class="n">padded_signals</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">kernel_width</span> <span class="o">=</span> <span class="n">kernels</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">if</span> <span class="n">kernel_width</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_padded</span><span class="p">,</span> <span class="n">n_pairs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="n">n_valid</span> <span class="o">=</span> <span class="n">n_padded</span> <span class="o">-</span> <span class="n">kernel_width</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n_valid</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">n_pairs</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">max</span><span class="p">(</span><span class="n">n_valid</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">n_pairs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">kernel_width</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">kernels_0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">kernels</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">padded_signals</span> <span class="o">*</span> <span class="n">kernels_0</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+
+    <span class="n">kernels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">kernels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n_valid</span><span class="p">,</span> <span class="n">n_pairs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">padded_signals</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">chunk_frames</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">_CORR_CHUNK_ELEMENTS</span> <span class="o">//</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_pairs</span> <span class="o">*</span> <span class="n">kernel_width</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_valid</span><span class="p">,</span> <span class="n">chunk_frames</span><span class="p">):</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk_frames</span><span class="p">,</span> <span class="n">n_valid</span><span class="p">)</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">padded_signals</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span> <span class="o">+</span> <span class="n">kernel_width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">windows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">lib</span><span class="o">.</span><span class="n">stride_tricks</span><span class="o">.</span><span class="n">sliding_window_view</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">kernel_width</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">output</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">'lmt,mt-&gt;lm'</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">kernels</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">output</span></div>
 
 </pre></div>
 

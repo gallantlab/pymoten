@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -118,9 +118,69 @@
 <p>The “numpy” CPU backend, based on NumPy.</p>
 <p>To use this backend, call <code class="docutils literal notranslate"><span class="pre">moten.backend.set_backend(&quot;numpy&quot;)</span></code>.</p>
 <dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.arange">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">arange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#arange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.arange" title="Link to this definition"></a></dt>
+<dd><p>Return evenly spaced values within a given interval.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.asarray">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">asarray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#asarray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.asarray" title="Link to this definition"></a></dt>
+<dd><p>Convert input to a NumPy ndarray (<code class="docutils literal notranslate"><span class="pre">device</span></code> ignored on CPU).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.ascontiguousarray">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">ascontiguousarray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#ascontiguousarray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.ascontiguousarray" title="Link to this definition"></a></dt>
+<dd><p>Return a contiguous array in memory (<code class="docutils literal notranslate"><span class="pre">device</span></code> ignored on CPU).</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="moten.backend.numpy.column_stack">
 <span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">column_stack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arrays</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#column_stack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.column_stack" title="Link to this definition"></a></dt>
 <dd><p>Stack 1-D arrays as columns into a 2-D array.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.correlate1d_paired_valid">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">correlate1d_paired_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">padded_signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#correlate1d_paired_valid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.correlate1d_paired_valid" title="Link to this definition"></a></dt>
+<dd><p>Compute elementwise valid 1-D cross-correlation for paired signals/kernels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>padded_signals</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>n_padded</em><em>, </em><em>n_pairs</em><em>)</em>) – Input time series with <code class="docutils literal notranslate"><span class="pre">n_padded</span> <span class="pre">=</span> <span class="pre">n_valid</span> <span class="pre">+</span> <span class="pre">kernel_width</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
+<li><p><strong>kernels</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>n_pairs</em><em>, </em><em>kernel_width</em><em>)</em>) – One temporal kernel per signal column.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>output</strong> – Cross-correlation values where
+<code class="docutils literal notranslate"><span class="pre">output[t,</span> <span class="pre">m]</span> <span class="pre">=</span> <span class="pre">sum_j</span> <span class="pre">padded_signals[t</span> <span class="pre">+</span> <span class="pre">j,</span> <span class="pre">m]</span> <span class="pre">*</span> <span class="pre">kernels[m,</span> <span class="pre">j]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of shape (n_valid, n_pairs)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.correlate1d_valid">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">correlate1d_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">padded_signals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#correlate1d_valid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.correlate1d_valid" title="Link to this definition"></a></dt>
+<dd><p>Compute valid 1-D cross-correlation between signals and kernels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>padded_signals</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>n_padded</em><em>, </em><em>n_signals</em><em>)</em>) – Input time series with <code class="docutils literal notranslate"><span class="pre">n_padded</span> <span class="pre">=</span> <span class="pre">n_valid</span> <span class="pre">+</span> <span class="pre">kernel_width</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
+<li><p><strong>kernels</strong> (<em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>n_kernels</em><em>, </em><em>kernel_width</em><em>)</em>) – Temporal correlation kernels.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>output</strong> – Cross-correlation values where
+<code class="docutils literal notranslate"><span class="pre">output[t,</span> <span class="pre">k,</span> <span class="pre">s]</span> <span class="pre">=</span> <span class="pre">sum_j</span> <span class="pre">padded_signals[t</span> <span class="pre">+</span> <span class="pre">j,</span> <span class="pre">s]</span> <span class="pre">*</span> <span class="pre">kernels[k,</span> <span class="pre">j]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of shape (n_valid, n_kernels, n_signals)</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -130,9 +190,39 @@
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.flip">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#flip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.flip" title="Link to this definition"></a></dt>
+<dd><p>Reverse the order of elements along the given axis.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.linspace">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">linspace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#linspace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.linspace" title="Link to this definition"></a></dt>
+<dd><p>Return evenly spaced numbers over a specified interval.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.synchronize">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">synchronize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#synchronize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.synchronize" title="Link to this definition"></a></dt>
+<dd><p>Synchronize asynchronous device execution (no-op on CPU).</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="moten.backend.numpy.to_numpy">
 <span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">to_numpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#to_numpy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.to_numpy" title="Link to this definition"></a></dt>
 <dd><p>Convert array to numpy. Identity for numpy backend.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.zeros">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">zeros</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'float'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#zeros"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.zeros" title="Link to this definition"></a></dt>
+<dd><p>Return a new array filled with zeros (<code class="docutils literal notranslate"><span class="pre">device</span></code> ignored on CPU).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="moten.backend.numpy.zeros_like">
+<span class="sig-prename descclassname"><span class="pre">moten.backend.numpy.</span></span><span class="sig-name descname"><span class="pre">zeros_like</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/backend/numpy.html#zeros_like"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.backend.numpy.zeros_like" title="Link to this definition"></a></dt>
+<dd><p>Return an array of zeros with the same shape and type as input.</p>
 </dd></dl>
 
 </section>

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -162,7 +162,7 @@ The spatial components are <span class="math notranslate nohighlight">\(V\)</spa
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">moten.extras</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">video_file</span> <span class="o">=</span> <span class="s1">&#39;http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">video_file</span> <span class="o">=</span> <span class="s1">'http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">small_size</span> <span class="o">=</span> <span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span> <span class="c1"># (vdim, hdim)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">totalmoten</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">extras</span><span class="o">.</span><span class="n">StimulusTotalMotionEnergy</span><span class="p">(</span><span class="n">video_file</span><span class="p">,</span> <span class="n">small_size</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">totalmoten</span><span class="o">.</span><span class="n">compute_pixel_by_pixel_covariance</span><span class="p">()</span>
@@ -253,7 +253,7 @@ the previous and the current frame.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">moten</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">video_file</span> <span class="o">=</span> <span class="s1">&#39;http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">video_file</span> <span class="o">=</span> <span class="s1">'http://anwarnunez.github.io/downloads/avsnr150s24fps_tiny.mp4'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">small_size</span> <span class="o">=</span> <span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>  <span class="c1"># downsample to (vdim, hdim) 16:9 aspect ratio</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fdiffgen</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">generate_frame_difference_from_greyvideo</span><span class="p">(</span><span class="n">video_file</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">small_size</span><span class="p">,</span> <span class="n">nimages</span><span class="o">=</span><span class="mi">333</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nimages</span><span class="p">,</span> <span class="n">XTX</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">extras</span><span class="o">.</span><span class="n">pixbypix_covariance_from_frames_generator</span><span class="p">(</span><span class="n">fdiffgen</span><span class="p">)</span>

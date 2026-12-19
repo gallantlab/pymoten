@@ -178,7 +178,7 @@ with a ``float32``-appropriate tolerance instead of the (much stricter)
 
  .. code-block:: none
 
-    Max |per-filter - batched|: 9.79e-04
+    Max |per-filter - batched|: 0.00e+00
     Per-filter and batched results match (float32 tolerance): True
 
 
@@ -273,9 +273,9 @@ example run everywhere while still demonstrating the GPU API.
 
  .. code-block:: none
 
-    /home/runner/work/pymoten/pymoten/moten/backend/_utils.py:59: UserWarning: Setting backend to torch_cuda failed: PyTorch not installed.. Falling back to numpy backend.
+    /home/runner/work/pymoten/pymoten/moten/backend/_utils.py:65: UserWarning: Setting backend to torch_cuda failed: PyTorch not installed.. Falling back to numpy backend.
       warnings.warn(f"Setting backend to {backend} failed: {str(error)}. "
-    /home/runner/work/pymoten/pymoten/moten/backend/_utils.py:59: UserWarning: Setting backend to torch_mps failed: No module named 'torch'. Falling back to numpy backend.
+    /home/runner/work/pymoten/pymoten/moten/backend/_utils.py:65: UserWarning: Setting backend to torch_mps failed: No module named 'torch'. Falling back to numpy backend.
       warnings.warn(f"Setting backend to {backend} failed: {str(error)}. "
     No GPU backend available; skipping the GPU comparison.
 
@@ -337,8 +337,8 @@ a GPU gives on your own hardware.
 
  .. code-block:: none
 
-    numpy per-filter: 1.868s
-    numpy batched:    1.545s
+    numpy per-filter: 0.065s
+    numpy batched:    0.049s
 
 
 
@@ -351,7 +351,7 @@ a machine with a GPU you can directly compare CPU and GPU timings.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.673 seconds)
+   **Total running time of the script:** (0 minutes 0.562 seconds)
 
 
 .. _sphx_glr_download_auto_examples_introduction_demo_backends.py:

@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -352,7 +352,7 @@ Defaults to: <span class="math notranslate nohighlight">\(log(x + 1e-05)\)</span
 
 <dl class="py method">
 <dt class="sig sig-object py" id="moten.pyramids.MotionEnergyPyramid.project_stimulus_batched">
-<span class="sig-name descname"><span class="pre">project_stimulus_batched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stimulus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quadrature_combination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">sqrt_sum_squares&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_nonlinearity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">log_compress&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'float32'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/pyramids.html#MotionEnergyPyramid.project_stimulus_batched"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.pyramids.MotionEnergyPyramid.project_stimulus_batched" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">project_stimulus_batched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stimulus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quadrature_combination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">sqrt_sum_squares&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_nonlinearity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">log_compress&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'float32'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames_in_cpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">responses_in_cpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/pyramids.html#MotionEnergyPyramid.project_stimulus_batched"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.pyramids.MotionEnergyPyramid.project_stimulus_batched" title="Link to this definition"></a></dt>
 <dd><p>Compute motion energy responses using batched operations.</p>
 <p>Functionally equivalent to <a class="reference internal" href="#moten.pyramids.MotionEnergyPyramid.project_stimulus" title="moten.pyramids.MotionEnergyPyramid.project_stimulus"><code class="xref py py-meth docutils literal notranslate"><span class="pre">project_stimulus()</span></code></a> but
 significantly faster, especially on GPU backends, because it
@@ -371,10 +371,19 @@ dot products with a single large matrix multiply per batch.</p>
 <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), all frames are processed together.
 When set, the stimulus is split into overlapping temporal
 batches to reduce VRAM usage for long stimuli.</p></li>
+<li><p><strong>frames_in_cpu</strong> (<em>bool</em><em>, </em><em>optional</em>) – When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), the entire stimulus is moved to the
+active backend device before processing. When <code class="docutils literal notranslate"><span class="pre">True</span></code>, only the
+frames in each batch are copied to reduce VRAM use.</p></li>
+<li><p><strong>responses_in_cpu</strong> (<em>bool</em><em>, </em><em>optional</em>) – When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), the full <code class="docutils literal notranslate"><span class="pre">(nimages,</span> <span class="pre">nfilters)</span></code> output
+array is allocated on the active backend device.  When <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+the output array is a numpy array on CPU, and each batch’s response
+is copied out of the GPU to reduce VRAM use.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>filter_responses</strong></p>
+<dd class="field-even"><p><strong>filter_responses</strong> – When <code class="docutils literal notranslate"><span class="pre">responses_in_cpu=True</span></code> this is always a NumPy
+ndarray.  Otherwise the array lives on the active backend
+device.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>array, (nimages, nfilters)</p>
@@ -405,6 +414,41 @@ Otherwise, provide a list of filter definitions to use.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="moten.pyramids.MotionEnergyPyramid.raw_project_stimulus_batched">
+<span class="sig-name descname"><span class="pre">raw_project_stimulus_batched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stimulus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'float32'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames_in_cpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">responses_in_cpu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/pyramids.html#MotionEnergyPyramid.raw_project_stimulus_batched"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.pyramids.MotionEnergyPyramid.raw_project_stimulus_batched" title="Link to this definition"></a></dt>
+<dd><p>Obtain quadrature-pair responses using batched operations.</p>
+<p>Functionally equivalent to <a class="reference internal" href="#moten.pyramids.MotionEnergyPyramid.raw_project_stimulus" title="moten.pyramids.MotionEnergyPyramid.raw_project_stimulus"><code class="xref py py-meth docutils literal notranslate"><span class="pre">raw_project_stimulus()</span></code></a> but groups
+unique spatial and temporal filters, crops each batch to its active
+bounding box, and executes batched matrix multiplications and 1-D
+cross-correlations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stimulus</strong> (<em>array</em><em>, </em><em>(</em><em>nimages</em><em>, </em><em>vdim</em><em>, </em><em>hdim</em><em>) or </em><em>(</em><em>nimages</em><em>, </em><em>npixels</em><em>)</em>) – The movie frames.</p></li>
+<li><p><strong>filters</strong> (<em>optional</em><em>, </em><em>'all'</em><em> or </em><em>list</em><em> of </em><em>dicts</em>) – By default compute the responses for all filters.
+Otherwise, provide a list of filter definitions to use.</p></li>
+<li><p><strong>dtype</strong> (<em>str</em>) – Output dtype.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>) – Number of unique spatial filters to process simultaneously.</p></li>
+<li><p><strong>stimulus_batch_size</strong> (<em>int</em><em> or </em><em>None</em>) – Number of stimulus frames to process at a time. When <code class="docutils literal notranslate"><span class="pre">None</span></code>
+(default), all frames are processed together.</p></li>
+<li><p><strong>frames_in_cpu</strong> (<em>bool</em><em>, </em><em>optional</em>) – When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), the entire stimulus is moved to the
+active backend device before processing. When <code class="docutils literal notranslate"><span class="pre">True</span></code>, only the
+frames in each batch are copied to reduce VRAM use.</p></li>
+<li><p><strong>responses_in_cpu</strong> (<em>bool</em><em>, </em><em>optional</em>) – When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), output arrays are allocated on the active
+backend device. When <code class="docutils literal notranslate"><span class="pre">True</span></code>, outputs are NumPy arrays on CPU.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>output_sin</strong> (<em>array, (nimages, nfilters)</em>)</p></li>
+<li><p><strong>output_cos</strong> (<em>array, (nimages, nfilters)</em>)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="moten.pyramids.MotionEnergyPyramid.show_filter">
 <span class="sig-name descname"><span class="pre">show_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filterid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/moten/pyramids.html#MotionEnergyPyramid.show_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#moten.pyramids.MotionEnergyPyramid.show_filter" title="Link to this definition"></a></dt>
 <dd><p>Display the motion energy filter as an animation.</p>
@@ -424,17 +468,17 @@ If dict, it’s a motion energy filter definition.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">moten</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">pyramid</span> <span class="o">=</span> <span class="n">moten</span><span class="o">.</span><span class="n">get_default_pyramid</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">show_filter</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">custom_filter</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;centerh&#39;</span><span class="p">:</span> <span class="mf">0.8888888888888888</span><span class="p">,</span>
-<span class="go">                     &#39;centerv&#39;: 0.5,</span>
-<span class="go">                     &#39;direction&#39;: 45.0,</span>
-<span class="go">                     &#39;spatial_freq&#39;: 2.0,</span>
-<span class="go">                     &#39;spatial_env&#39;: 0.3,</span>
-<span class="go">                     &#39;temporal_freq&#39;: 2.0,</span>
-<span class="go">                     &#39;temporal_env&#39;: 0.3,</span>
-<span class="go">                     &#39;filter_temporal_width&#39;: 16.0,</span>
-<span class="go">                     &#39;aspect_ratio&#39;: 1.7777777777777777,</span>
-<span class="go">                     &#39;stimulus_fps&#39;: 24.0,</span>
-<span class="go">                     &#39;spatial_phase_offset&#39;: 0.0}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">custom_filter</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'centerh'</span><span class="p">:</span> <span class="mf">0.8888888888888888</span><span class="p">,</span>
+<span class="go">                     'centerv': 0.5,</span>
+<span class="go">                     'direction': 45.0,</span>
+<span class="go">                     'spatial_freq': 2.0,</span>
+<span class="go">                     'spatial_env': 0.3,</span>
+<span class="go">                     'temporal_freq': 2.0,</span>
+<span class="go">                     'temporal_env': 0.3,</span>
+<span class="go">                     'filter_temporal_width': 16.0,</span>
+<span class="go">                     'aspect_ratio': 1.7777777777777777,</span>
+<span class="go">                     'stimulus_fps': 24.0,</span>
+<span class="go">                     'spatial_phase_offset': 0.0}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">pyramid</span><span class="o">.</span><span class="n">show_filter</span><span class="p">(</span><span class="n">custom_filter</span><span class="p">)</span>
 </pre></div>
 </div>

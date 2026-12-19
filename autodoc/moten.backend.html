@@ -10,7 +10,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -119,9 +119,19 @@
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="moten.backend.numpy.html">moten.backend.numpy module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.arange"><code class="docutils literal notranslate"><span class="pre">arange()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.asarray"><code class="docutils literal notranslate"><span class="pre">asarray()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.ascontiguousarray"><code class="docutils literal notranslate"><span class="pre">ascontiguousarray()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.column_stack"><code class="docutils literal notranslate"><span class="pre">column_stack()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.correlate1d_paired_valid"><code class="docutils literal notranslate"><span class="pre">correlate1d_paired_valid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.correlate1d_valid"><code class="docutils literal notranslate"><span class="pre">correlate1d_valid()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.eigh"><code class="docutils literal notranslate"><span class="pre">eigh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.flip"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.linspace"><code class="docutils literal notranslate"><span class="pre">linspace()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.synchronize"><code class="docutils literal notranslate"><span class="pre">synchronize()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.to_numpy"><code class="docutils literal notranslate"><span class="pre">to_numpy()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.zeros"><code class="docutils literal notranslate"><span class="pre">zeros()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="moten.backend.numpy.html#moten.backend.numpy.zeros_like"><code class="docutils literal notranslate"><span class="pre">zeros_like()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="moten.backend.torch.html">moten.backend.torch module</a></li>
@@ -164,8 +174,8 @@ available backends.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">moten.backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">benchmark</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">results</span> <span class="o">=</span> <span class="n">benchmark</span><span class="p">(</span><span class="s2">&quot;numpy&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;numpy: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;numpy&#39;</span><span class="p">][</span><span class="s1">&#39;duration_seconds&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">results</span> <span class="o">=</span> <span class="n">benchmark</span><span class="p">(</span><span class="s2">"numpy"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"numpy: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'numpy'</span><span class="p">][</span><span class="s1">'duration_seconds'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>

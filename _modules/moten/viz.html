@@ -9,7 +9,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
       <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
@@ -109,8 +109,8 @@
            <div itemprop="articleBody">
              
   <h1>Source code for moten.viz</h1><div class="highlight"><pre>
-<span></span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span></span><span class="sd">'''</span>
+<span class="sd">'''</span>
 <span class="c1"># Anwar O. Nunez-Elizalde (Apr, 2020)</span>
 <span class="c1">#</span>
 <span class="c1"># Updates:</span>
@@ -133,12 +133,12 @@
                  <span class="n">background</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">speed</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">time_padding</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;Show an animation of the 3D Gabor</span>
+<span class="w">    </span><span class="sd">'''Show an animation of the 3D Gabor</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.animation</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">animation</span>
 
@@ -151,7 +151,7 @@
 
     <span class="c1">## TODO: wrap plot_3dgabor_array</span>
     <span class="c1"># generate individual frames</span>
-    <span class="n">fps</span> <span class="o">=</span> <span class="n">gabor_params_dict</span><span class="p">[</span><span class="s1">&#39;stimulus_fps&#39;</span><span class="p">]</span>
+    <span class="n">fps</span> <span class="o">=</span> <span class="n">gabor_params_dict</span><span class="p">[</span><span class="s1">'stimulus_fps'</span><span class="p">]</span>
     <span class="n">nframes</span> <span class="o">=</span> <span class="n">gabor_video</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
     <span class="n">images</span> <span class="o">=</span> <span class="p">[]</span>
@@ -165,8 +165,8 @@
             <span class="n">image_view</span><span class="p">[</span><span class="n">gmask</span><span class="p">]</span> <span class="o">*=</span> <span class="n">gabor_video</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="n">frameidx</span><span class="p">][</span><span class="n">gmask</span><span class="p">]</span>
 
         <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image_view</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                       <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">&#39;Greys&#39;</span><span class="p">)</span>
-        <span class="n">framenum</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;frame #</span><span class="si">%04i</span><span class="s1">/</span><span class="si">%04i</span><span class="s1"> (fps=</span><span class="si">%i</span><span class="s1">)&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">frameidx</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">nframes</span><span class="p">,</span> <span class="n">fps</span><span class="p">))</span>
+                       <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">'Greys'</span><span class="p">)</span>
+        <span class="n">framenum</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="s1">'frame #</span><span class="si">%04i</span><span class="s1">/</span><span class="si">%04i</span><span class="s1"> (fps=</span><span class="si">%i</span><span class="s1">)'</span><span class="o">%</span><span class="p">(</span><span class="n">frameidx</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">nframes</span><span class="p">,</span> <span class="n">fps</span><span class="p">))</span>
         <span class="n">images</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">framenum</span><span class="p">,</span> <span class="n">im</span><span class="p">])</span>
 
 
@@ -188,8 +188,8 @@
                        <span class="n">fps</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">aspect_ratio</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                        <span class="n">background</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                        <span class="n">speed</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">time_padding</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">    '''</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.animation</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">animation</span>
 
@@ -203,8 +203,8 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">gabor_view</span> <span class="o">=</span> <span class="n">background</span><span class="p">[</span><span class="n">frameidx</span><span class="p">]</span><span class="o">*</span><span class="n">gabor_video</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="n">frameidx</span><span class="p">]</span>
 
-        <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">gabor_view</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">)</span>
-        <span class="n">framenum</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;frame #</span><span class="si">%04i</span><span class="s1">/</span><span class="si">%04i</span><span class="s1"> (fps=</span><span class="si">%i</span><span class="s1">)&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">frameidx</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">nframes</span><span class="p">,</span> <span class="n">fps</span><span class="p">))</span>
+        <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">gabor_view</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">)</span>
+        <span class="n">framenum</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="s1">'frame #</span><span class="si">%04i</span><span class="s1">/</span><span class="si">%04i</span><span class="s1"> (fps=</span><span class="si">%i</span><span class="s1">)'</span><span class="o">%</span><span class="p">(</span><span class="n">frameidx</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">nframes</span><span class="p">,</span> <span class="n">fps</span><span class="p">))</span>
         <span class="n">images</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">framenum</span><span class="p">,</span> <span class="n">im</span><span class="p">])</span>
 
 
@@ -217,6 +217,424 @@
                                     <span class="n">repeat_delay</span><span class="o">=</span><span class="n">repeat_delay</span><span class="p">)</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ani</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_combine_opposite_orientations</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">oris</span><span class="p">,</span> <span class="n">oris_big</span><span class="p">,</span> <span class="n">combine_ori_fn</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Combine values for filters with opposite motion directions (180 deg apart).'''</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">oris_big</span><span class="p">):</span>
+        <span class="n">frac_gt_180</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">oris_big</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">frac_gt_180</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s1">'Assumptions not met! Half of orientations are not 180 + other half!'</span>
+            <span class="p">)</span>
+        <span class="n">o1</span> <span class="o">=</span> <span class="n">oris</span><span class="p">[</span><span class="o">~</span><span class="n">oris_big</span><span class="p">]</span>
+        <span class="n">o2</span> <span class="o">=</span> <span class="n">oris</span><span class="p">[</span><span class="n">oris_big</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">o1</span> <span class="o">+</span> <span class="mi">180</span><span class="p">,</span> <span class="n">o2</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s1">'Assumptions not met! Orientations &gt;= 180 do not match '</span>
+                <span class="s1">'orientations &lt; 180 + 180!'</span>
+            <span class="p">)</span>
+        <span class="n">combined_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">values</span><span class="p">[</span><span class="n">oris_big</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="o">~</span><span class="n">oris_big</span><span class="p">]])</span>
+        <span class="k">return</span> <span class="n">combine_ori_fn</span><span class="p">(</span><span class="n">combined_data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">values</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="plot_moten_values">
+<a class="viewcode-back" href="../../autodoc/moten.viz.html#moten.viz.plot_moten_values">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_moten_values</span><span class="p">(</span><span class="n">feature_values</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                      <span class="n">marker_scale</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">line_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lw_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                      <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">is_overlay</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                      <span class="n">bg_col</span><span class="o">=</span><span class="p">(</span><span class="mf">.11</span><span class="p">,</span> <span class="mf">.11</span><span class="p">,</span> <span class="mf">.11</span><span class="p">),</span> <span class="n">bg_alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+                      <span class="n">groups</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">combine_ori_fn</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">,</span>
+                      <span class="n">tf_to_show</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sf_to_show</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''Display short lines at location/orientation/scale of Gabor wavelet channels.</span>
+
+<span class="sd">    A simplified visualization of Gabor motion energy features. Each color represents</span>
+<span class="sd">    a different temporal frequency (originally, r = 0 hz, g = 2 hz, b = 4 hz). For</span>
+<span class="sd">    other motion energy filters, different visualizations will be needed.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    feature_values : 1D array</span>
+<span class="sd">        One value for each Gabor wavelet channel to plot.</span>
+<span class="sd">    params : dict</span>
+<span class="sd">        Parameters used to compute the motion energy features;</span>
+<span class="sd">        easiest to use ``pyramid.parameters`` used to compute features.</span>
+<span class="sd">    vmin : scalar, optional</span>
+<span class="sd">        Minimum value for color mapping. If None, defaults to</span>
+<span class="sd">        ``-max(abs(feature_values))``. In multi-temporal-frequency RGB mode,</span>
+<span class="sd">        line opacity is proportional to deviation from the midpoint ``0.5``</span>
+<span class="sd">        after normalization, which assumes symmetric ``vmin`` / ``vmax``</span>
+<span class="sd">        around zero.</span>
+<span class="sd">    vmax : scalar, optional</span>
+<span class="sd">        Maximum value for color mapping. If None, defaults to</span>
+<span class="sd">        ``+max(abs(feature_values))``.</span>
+<span class="sd">    cmap : str or matplotlib.colors.Colormap, optional</span>
+<span class="sd">        Colormap (for plots of single temporal frequencies only).</span>
+<span class="sd">    marker_scale : scalar, optional</span>
+<span class="sd">        Scaling from spatial envelope for size of dots (sf=0 filters).</span>
+<span class="sd">    line_scale : scalar, optional</span>
+<span class="sd">        Scaling from spatial envelope for length of lines.</span>
+<span class="sd">    lw_dict : dict, optional</span>
+<span class="sd">        Dict mapping each non-zero spatial frequency to line width.</span>
+<span class="sd">        Defaults to thicker lines for lower spatial frequencies,</span>
+<span class="sd">        but results of defaults are not optimal for all plot sizes.</span>
+<span class="sd">    ax : matplotlib.axes.Axes, optional</span>
+<span class="sd">        Axis into which to plot. If None, new figure and axis are created.</span>
+<span class="sd">    figsize : tuple, optional</span>
+<span class="sd">        Figure size passed to matplotlib figure creation.</span>
+<span class="sd">    is_overlay : bool, optional</span>
+<span class="sd">        Whether plot is meant as an overlay for an image or movie frame.</span>
+<span class="sd">        When True, the axes patch uses ``bg_alpha`` (and if a new figure</span>
+<span class="sd">        was created, the figure patch is made transparent).</span>
+<span class="sd">    bg_col : tuple, optional</span>
+<span class="sd">        Axes background color.</span>
+<span class="sd">    bg_alpha : scalar, optional</span>
+<span class="sd">        Axes background alpha when ``is_overlay=True``.</span>
+<span class="sd">    groups : list of matplotlib artists, optional</span>
+<span class="sd">        Used for animations. If passed in, function updates colors</span>
+<span class="sd">        in a list of matplotlib artists rather than creating new lines.</span>
+<span class="sd">    combine_ori_fn : callable, optional</span>
+<span class="sd">        Function to combine raw values that would occupy the same line</span>
+<span class="sd">        (i.e. motion in opposite directions, 180 degrees apart) prior to</span>
+<span class="sd">        color normalization.</span>
+<span class="sd">    tf_to_show : scalar, optional</span>
+<span class="sd">        Value for which temporal frequency to show, if only one temporal</span>
+<span class="sd">        frequency is desired. Must match one of the temporal frequencies</span>
+<span class="sd">        of the filters.</span>
+<span class="sd">    sf_to_show : scalar, optional</span>
+<span class="sd">        Same as ``tf_to_show``, but for spatial frequencies. Both of these</span>
+<span class="sd">        selection criteria can be applied simultaneously to show</span>
+<span class="sd">        e.g. only values of high spatial and temporal frequency Gabors.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    groups : list of matplotlib artists</span>
+<span class="sd">        List of matplotlib ``PathCollection`` and ``LineCollection`` artists</span>
+<span class="sd">        created (or updated) for each spatial frequency.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    As they are currently computed, Gabor wavelets are not normalized across</span>
+<span class="sd">    different scales and spatial frequencies. This means that large /</span>
+<span class="sd">    low-frequency Gabor wavelets computed from an image generally have much</span>
+<span class="sd">    larger values than small / high-frequency Gabor wavelets. Thus, for</span>
+<span class="sd">    purposes of visualizing Gabor wavelets of different scales computed for</span>
+<span class="sd">    the same image, it is currently a good idea to normalize the values in</span>
+<span class="sd">    different channels in some way. For example, you can take the Z score</span>
+<span class="sd">    across time and clip outliers (say, &gt; 4.5).</span>
+<span class="sd">    '''</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">colors</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineCollection</span>
+
+    <span class="c1"># Handle inputs</span>
+    <span class="n">feature_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">feature_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">feature_values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">feature_values</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s1">'centerh'</span><span class="p">]):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'feature_values must be a 1D array of length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"centerh"</span><span class="p">])</span><span class="si">}</span><span class="s1">, '</span>
+            <span class="sa">f</span><span class="s1">'got shape </span><span class="si">{</span><span class="n">feature_values</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">.'</span>
+        <span class="p">)</span>
+
+    <span class="n">update</span> <span class="o">=</span> <span class="n">groups</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">update</span><span class="p">:</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">if</span> <span class="n">vmin</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">vmax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">finite_abs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">feature_values</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">feature_values</span><span class="p">)])</span>
+        <span class="n">gmax</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">finite_abs</span><span class="p">))</span> <span class="k">if</span> <span class="n">finite_abs</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="n">vmin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">vmin</span> <span class="o">=</span> <span class="o">-</span><span class="n">gmax</span>
+        <span class="k">if</span> <span class="n">vmax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">vmax</span> <span class="o">=</span> <span class="n">gmax</span>
+
+    <span class="k">if</span> <span class="n">vmin</span> <span class="o">==</span> <span class="n">vmax</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="n">vals</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cnorm</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="n">vals</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cnorm</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cmap</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">cmap</span><span class="p">)</span>
+
+    <span class="c1"># Simpler parameters</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'centerh'</span><span class="p">]</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'centerv'</span><span class="p">]</span>
+    <span class="n">tfs</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'temporal_freq'</span><span class="p">]</span>
+    <span class="n">sfs</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'spatial_freq'</span><span class="p">]</span>
+    <span class="n">oris</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'direction'</span><span class="p">]</span>
+    <span class="n">all_nonzero_sfs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">sfs</span><span class="p">[</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sfs</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
+
+    <span class="c1"># Optionally cull some values</span>
+    <span class="n">to_keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">xs</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sf_to_show</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">to_keep</span> <span class="o">=</span> <span class="n">to_keep</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sfs</span><span class="p">,</span> <span class="n">sf_to_show</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tf_to_show</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">to_keep</span> <span class="o">=</span> <span class="n">to_keep</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">tfs</span><span class="p">,</span> <span class="n">tf_to_show</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">to_keep</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'No filters match selection (sf_to_show=</span><span class="si">{</span><span class="n">sf_to_show</span><span class="si">}</span><span class="s1">, '</span>
+            <span class="sa">f</span><span class="s1">'tf_to_show=</span><span class="si">{</span><span class="n">tf_to_show</span><span class="si">}</span><span class="s1">).'</span>
+        <span class="p">)</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="n">feature_values</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+    <span class="n">tfs</span> <span class="o">=</span> <span class="n">tfs</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+    <span class="n">sfs</span> <span class="o">=</span> <span class="n">sfs</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+    <span class="n">oris</span> <span class="o">=</span> <span class="n">oris</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+
+    <span class="c1"># Get indices to select specific temporal or spatial frequency Gabors</span>
+    <span class="n">u_tfs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">tfs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">u_tfs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s1">'Cannot plot more than 3 temporal frequencies in the same plot.</span><span class="se">\n</span><span class="s1">'</span>
+            <span class="s1">'You can use `tf_to_show` to plot each individually.'</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">u_tfs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="s1">'`cmap` is ignored when plotting more than one temporal frequency '</span>
+            <span class="s1">'(RGB mapping is used instead).'</span><span class="p">,</span>
+            <span class="ne">UserWarning</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">u_sfs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">sfs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">update</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">u_sfs</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'Expected `groups` of length </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">u_sfs</span><span class="p">)</span><span class="si">}</span><span class="s1"> (one per spatial '</span>
+                <span class="sa">f</span><span class="s1">'frequency), got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="si">}</span><span class="s1">.'</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">xs</span> <span class="o">=</span> <span class="n">xs</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+        <span class="n">ys</span> <span class="o">=</span> <span class="n">ys</span><span class="p">[</span><span class="n">to_keep</span><span class="p">]</span>
+        <span class="c1"># `spatial_env` parameter is the std. dev. of the Gabor;</span>
+        <span class="c1"># thus, a good radius for the lines to be drawn here.</span>
+        <span class="n">radii</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'spatial_env'</span><span class="p">][</span><span class="n">to_keep</span><span class="p">]</span> <span class="o">*</span> <span class="n">line_scale</span>
+        <span class="c1"># Define marker size for sf=0 (Gaussians)</span>
+        <span class="n">mksz</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'spatial_env'</span><span class="p">][</span><span class="n">to_keep</span><span class="p">]</span> <span class="o">*</span> <span class="n">marker_scale</span>
+        <span class="n">height</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'aspect_ratio'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># Define locations for lines</span>
+        <span class="n">xa</span> <span class="o">=</span> <span class="n">radii</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">oris</span><span class="p">))</span>
+        <span class="n">ya</span> <span class="o">=</span> <span class="n">radii</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">oris</span><span class="p">))</span>
+        <span class="c1"># Define line segments of shape (n_filters, 2, 2)</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">xs</span> <span class="o">+</span> <span class="n">xa</span><span class="p">,</span> <span class="n">xs</span> <span class="o">-</span> <span class="n">xa</span><span class="p">])</span>
+        <span class="n">Y</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">ys</span> <span class="o">+</span> <span class="n">ya</span><span class="p">,</span> <span class="n">ys</span> <span class="o">-</span> <span class="n">ya</span><span class="p">])</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">X</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">Y</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)],</span>
+            <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Prep plot</span>
+        <span class="n">created_fig</span> <span class="o">=</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">created_fig</span><span class="p">:</span>
+            <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+            <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">set_position</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fig</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_figure</span><span class="p">()</span>
+
+        <span class="c1"># Get linewidths for non-zero spatial frequencies (computed across full</span>
+        <span class="c1"># pyramid so sf_to_show preserves consistent visual scale)</span>
+        <span class="k">if</span> <span class="n">lw_dict</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">max_lw</span> <span class="o">=</span> <span class="mi">16</span>
+            <span class="n">min_lw</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">lw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">max_lw</span><span class="p">,</span> <span class="n">min_lw</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_nonzero_sfs</span><span class="p">))</span>
+            <span class="n">lw_dict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">all_nonzero_sfs</span><span class="p">,</span> <span class="n">lw_</span><span class="p">))</span>
+        <span class="n">lws</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">xs</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">sf</span> <span class="ow">in</span> <span class="n">u_sfs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sf</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">sf</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lw_dict</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s1">'Spatial frequency </span><span class="si">{</span><span class="n">sf</span><span class="si">}</span><span class="s1"> not found in `lw_dict` '</span>
+                    <span class="sa">f</span><span class="s1">'(available keys: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">lw_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s1">).'</span>
+                <span class="p">)</span>
+            <span class="n">jj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sfs</span><span class="p">,</span> <span class="n">sf</span><span class="p">)</span>
+            <span class="n">lws</span><span class="p">[</span><span class="n">jj</span><span class="p">]</span> <span class="o">=</span> <span class="n">lw_dict</span><span class="p">[</span><span class="n">sf</span><span class="p">]</span>
+
+    <span class="n">oris_big</span> <span class="o">=</span> <span class="n">oris</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mf">180.0</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">sf</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">u_sfs</span><span class="p">):</span>
+        <span class="n">sfi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sfs</span><span class="p">,</span> <span class="n">sf</span><span class="p">)</span>
+        <span class="n">tfis</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">tfs</span><span class="p">,</span> <span class="n">tf</span><span class="p">)</span> <span class="k">for</span> <span class="n">tf</span> <span class="ow">in</span> <span class="n">u_tfs</span><span class="p">]</span>
+        <span class="c1"># Unique line/dot locations (orientations &lt; 180 deg) for this spatial frequency</span>
+        <span class="n">jj</span> <span class="o">=</span> <span class="n">sfi</span> <span class="o">&amp;</span> <span class="n">tfis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&amp;</span> <span class="p">(</span><span class="o">~</span><span class="n">oris_big</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">jj</span><span class="p">))</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u_tfs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="c1"># Only one temporal frequency, color map it</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">sfi</span> <span class="o">&amp;</span> <span class="n">tfis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">combined</span> <span class="o">=</span> <span class="n">_combine_opposite_orientations</span><span class="p">(</span>
+                <span class="n">vals</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">oris</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">oris_big</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">combine_ori_fn</span>
+            <span class="p">)</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">cmap</span><span class="p">(</span><span class="n">_normalize</span><span class="p">(</span><span class="n">combined</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Map temporal frequencies to R, G, B colors</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">itf</span><span class="p">,</span> <span class="n">tfi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tfis</span><span class="p">):</span>
+                <span class="n">mask</span> <span class="o">=</span> <span class="n">sfi</span> <span class="o">&amp;</span> <span class="n">tfi</span>
+                <span class="n">combined</span> <span class="o">=</span> <span class="n">_combine_opposite_orientations</span><span class="p">(</span>
+                    <span class="n">vals</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">oris</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">oris_big</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">combine_ori_fn</span>
+                <span class="p">)</span>
+                <span class="n">cols</span><span class="p">[:,</span> <span class="n">itf</span><span class="p">]</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+            <span class="c1"># Alpha channel based on deviation from 0.5 across active TF channels</span>
+            <span class="n">cols</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">cols</span><span class="p">[:,</span> <span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">u_tfs</span><span class="p">)]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sf</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">update</span><span class="p">:</span>
+                <span class="n">groups</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">DOTS</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="n">jj</span><span class="p">],</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ys</span><span class="p">[</span><span class="n">jj</span><span class="p">]),</span> <span class="n">color</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">mksz</span><span class="p">[</span><span class="n">jj</span><span class="p">])</span>
+                <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DOTS</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">update</span><span class="p">:</span>
+                <span class="n">groups</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">LC</span> <span class="o">=</span> <span class="n">LineCollection</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="n">jj</span><span class="p">],</span> <span class="n">colors</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">lws</span><span class="p">[</span><span class="n">jj</span><span class="p">])</span>
+                <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">LC</span><span class="p">)</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">add_collection</span><span class="p">(</span><span class="n">LC</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">update</span><span class="p">:</span>
+        <span class="c1"># Final Setup</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s1">'equal'</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+                 <span class="n">xticks</span><span class="o">=</span><span class="p">(),</span> <span class="n">yticks</span><span class="o">=</span><span class="p">())</span>
+        <span class="n">pdict</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">bg_col</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_overlay</span><span class="p">:</span>
+            <span class="n">pdict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="n">bg_alpha</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">created_fig</span><span class="p">:</span>
+                <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">patch</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">patch</span><span class="p">,</span> <span class="o">**</span><span class="n">pdict</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">groups</span></div>
+
+
+
+<div class="viewcode-block" id="plot_moten_value_movie">
+<a class="viewcode-back" href="../../autodoc/moten.viz.html#moten.viz.plot_moten_value_movie">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_moten_value_movie</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">feature_values</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Make a colorized animation of motion energy features overlaid on a stimulus.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    images : array</span>
+<span class="sd">        Stack of images, ``(time, vdim, hdim)`` or ``(time, vdim, hdim, c)``,</span>
+<span class="sd">        in a format that can be displayed by ``plt.imshow()``.</span>
+<span class="sd">    feature_values : array</span>
+<span class="sd">        ``(time, features)`` array of motion energy feature values.</span>
+<span class="sd">    params : dict</span>
+<span class="sd">        Dictionary of parameters used to compute the motion energy features</span>
+<span class="sd">        (e.g. ``pyramid.parameters``).</span>
+<span class="sd">    figsize : tuple, optional</span>
+<span class="sd">        Size of figure in inches.</span>
+
+<span class="sd">    Other Parameters</span>
+<span class="sd">    ----------------</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Additional keyword arguments passed to :func:`plot_moten_values`.</span>
+<span class="sd">        ``ax`` and ``groups`` are managed internally and cannot be passed.</span>
+<span class="sd">        If ``vmin`` and/or ``vmax`` are omitted or ``None``, they default to</span>
+<span class="sd">        ``±max(abs(feature_values))`` computed across all frames for</span>
+<span class="sd">        consistent color scaling across time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    anim : matplotlib.animation.FuncAnimation</span>
+<span class="sd">        Animation object that can be saved (e.g. ``anim.save('out.mp4')``)</span>
+<span class="sd">        or rendered in a notebook (e.g. ``HTML(anim.to_html5_video())``).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Good tutorial, fancy extras: https://alexgude.com/blog/matplotlib-blitting-supernova/</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">animation</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+    <span class="n">images</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+    <span class="n">feature_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">feature_values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">ndim</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'images must be a 3D or 4D array, got shape </span><span class="si">{</span><span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">.'</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">feature_values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'feature_values must be a 2D array (time, features), '</span>
+            <span class="sa">f</span><span class="s1">'got shape </span><span class="si">{</span><span class="n">feature_values</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">.'</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'images must contain at least one frame.'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">feature_values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'Number of frames in images (</span><span class="si">{</span><span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">) does not match '</span>
+            <span class="sa">f</span><span class="s1">'feature_values (</span><span class="si">{</span><span class="n">feature_values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">).'</span>
+        <span class="p">)</span>
+
+    <span class="n">plot_kwargs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">forbidden</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'ax'</span><span class="p">,</span> <span class="s1">'groups'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">forbidden</span> <span class="ow">in</span> <span class="n">plot_kwargs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'`</span><span class="si">{</span><span class="n">forbidden</span><span class="si">}</span><span class="s1">` is managed internally by plot_moten_value_movie '</span>
+                <span class="sa">f</span><span class="s1">'and cannot be passed as a keyword argument.'</span>
+            <span class="p">)</span>
+    <span class="n">plot_kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'is_overlay'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">plot_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmin'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">plot_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmax'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">finite_abs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">feature_values</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">feature_values</span><span class="p">)])</span>
+        <span class="n">gmax</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">finite_abs</span><span class="p">))</span> <span class="k">if</span> <span class="n">finite_abs</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="n">plot_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmin'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">plot_kwargs</span><span class="p">[</span><span class="s1">'vmin'</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">gmax</span>
+        <span class="k">if</span> <span class="n">plot_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vmax'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">plot_kwargs</span><span class="p">[</span><span class="s1">'vmax'</span><span class="p">]</span> <span class="o">=</span> <span class="n">gmax</span>
+
+    <span class="c1"># First set up the figure, the axis, and the plot element we want to animate</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+    <span class="c1"># Shape</span>
+    <span class="n">extent</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="p">[</span><span class="s1">'aspect_ratio'</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="c1"># interval is milliseconds; convert fps to milliseconds per frame</span>
+    <span class="n">interval</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">/</span> <span class="n">params</span><span class="p">[</span><span class="s1">'stimulus_fps'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># Setup</span>
+    <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">n_frames</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">im_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+        <span class="n">imkw</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">images</span><span class="p">),</span> <span class="n">vmax</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">images</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">n_frames</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">im_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="n">imkw</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="o">**</span><span class="n">imkw</span><span class="p">)</span>
+    <span class="n">grps</span> <span class="o">=</span> <span class="n">plot_moten_values</span><span class="p">(</span><span class="n">feature_values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">params</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="o">**</span><span class="n">plot_kwargs</span><span class="p">)</span>
+    <span class="n">artists</span> <span class="o">=</span> <span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="o">*</span><span class="n">grps</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+
+    <span class="c1"># initialization function: plot the background of each frame</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_func</span><span class="p">(</span><span class="n">artists</span><span class="p">):</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="n">plot_moten_values</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">feature_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">params</span><span class="p">,</span>
+                              <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">artists</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="o">**</span><span class="n">plot_kwargs</span><span class="p">)</span>
+        <span class="n">artists</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">im_shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">images</span><span class="o">.</span><span class="n">dtype</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">artists</span>
+
+    <span class="c1"># animation function. This is called sequentially</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_func</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">artists</span><span class="p">,</span> <span class="n">feature_values</span><span class="p">):</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="n">plot_moten_values</span><span class="p">(</span><span class="n">feature_values</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">params</span><span class="p">,</span>
+                              <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">artists</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="o">**</span><span class="n">plot_kwargs</span><span class="p">)</span>
+        <span class="n">artists</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">images</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">artists</span>
+
+    <span class="n">init</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">init_func</span><span class="p">,</span> <span class="n">artists</span><span class="o">=</span><span class="n">artists</span><span class="p">)</span>
+    <span class="n">update</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">update_func</span><span class="p">,</span> <span class="n">artists</span><span class="o">=</span><span class="n">artists</span><span class="p">,</span> <span class="n">feature_values</span><span class="o">=</span><span class="n">feature_values</span><span class="p">)</span>
+    <span class="c1"># call the animator. blit=True means only re-draw the parts that have changed.</span>
+    <span class="n">anim</span> <span class="o">=</span> <span class="n">animation</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span>
+                                   <span class="n">func</span><span class="o">=</span><span class="n">update</span><span class="p">,</span>
+                                   <span class="n">init_func</span><span class="o">=</span><span class="n">init</span><span class="p">,</span>
+                                   <span class="n">frames</span><span class="o">=</span><span class="n">n_frames</span><span class="p">,</span>
+                                   <span class="n">interval</span><span class="o">=</span><span class="n">interval</span><span class="p">,</span>
+                                   <span class="n">blit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">anim</span></div>
 
 </pre></div>
 
