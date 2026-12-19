@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pymoten"
 dynamic = ["version"]
 description = "Extract motion energy features from video using spatio-temporal Gabors"
-readme = "README.rst"
+readme = {file = "README.rst", content-type = "text/x-rst"}
 license = {text = "BSD-2-Clause"}
 authors = [
     {name = "Anwar O. Nunez-Elizalde", email = "anwarnunez@gmail.com"},

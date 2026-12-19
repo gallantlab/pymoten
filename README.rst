@@ -2,7 +2,7 @@
  Welcome to pymoten!
 =====================
 
-|Zenodo| |Github| |codecov| |Python| 
+|Zenodo| |Github| |Codecov| |Python|
 
 
 What is pymoten?
@@ -102,9 +102,6 @@ See the `examples gallery <https://gallantlab.org/pymoten/auto_examples/index.ht
 for a complete walkthrough.
 
 
-.. |Build Status| image:: https://travis-ci.org/gallantlab/pymoten.svg?branch=main
-    :target: https://travis-ci.org/gallantlab/pymoten
-    
 .. |Github| image:: https://img.shields.io/badge/github-pymoten-blue
    :target: https://github.com/gallantlab/pymoten
 
@@ -140,6 +137,6 @@ References
    Gallant, J. L. (2011). Reconstructing visual experiences from brain activity
    evoked by natural movies. Current Biology, 21(19), 1641-1646.
 
-=======
+----
 
 A MATLAB implementation can be found `here <https://github.com/gallantlab/motion_energy_matlab/>`_.
