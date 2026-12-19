@@ -27,11 +27,13 @@ def log_compress(x, offset=1e-05):
     return backend.log(x + offset)
 
 
-def sqrt_sum_squares(x,y):
+def sqrt_sum_squares(x, y):
     '''Computes :math:`(x^2 + y^2)^{1/2}`
     '''
     backend = get_backend()
-    return backend.sqrt(x**2 + y**2)
+    if backend.name == 'numpy':
+        return backend.sqrt(x * x + y * y)
+    return backend.hypot(x, y)
 
 def pointwise_square(data):
     '''Computes :math:`x^2`

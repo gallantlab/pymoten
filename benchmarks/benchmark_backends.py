@@ -58,12 +58,14 @@ def run_benchmark(backend_name, stimulus_np, vdim, hdim, stimulus_fps,
 
     # Warm-up (important for GPU backends to trigger JIT/kernel compilation)
     project_fn(stimulus)
+    backend_mod.synchronize()
 
     # Timed runs
     durations = []
     for _ in range(n_repeats):
         start = time.perf_counter()
         project_fn(stimulus)
+        backend_mod.synchronize()
         elapsed = time.perf_counter() - start
         durations.append(elapsed)
 

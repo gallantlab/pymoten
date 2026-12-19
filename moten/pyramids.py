@@ -464,16 +464,17 @@ class MotionEnergyPyramid(object):
             ``None`` (default), all frames are processed together.
             When set, the stimulus is split into overlapping temporal
             batches to reduce VRAM usage for long stimuli.
-		frames_in_cpu : bool, optional
-			When ``False`` (default), the entire stimulus is moved to the
-			active backend device before processing. When ``True``, only the
-			frames in each batch are copied to reduce VRAM use.
-		responses_in_cpu : bool, optional
-			When ``False`` (default), the full ``(nimages, nfilters)`` output
-			array is allocated on the active backend device.  When ``True``, 
-			the output array is a numpy array on CPU, and each batch's response
-			is copied out of the GPU at to reduce VRAM use.
-		Returns
+        frames_in_cpu : bool, optional
+            When ``False`` (default), the entire stimulus is moved to the
+            active backend device before processing. When ``True``, only the
+            frames in each batch are copied to reduce VRAM use.
+        responses_in_cpu : bool, optional
+            When ``False`` (default), the full ``(nimages, nfilters)`` output
+            array is allocated on the active backend device.  When ``True``,
+            the output array is a numpy array on CPU, and each batch's response
+            is copied out of the GPU to reduce VRAM use.
+
+        Returns
         -------
         filter_responses : array, (nimages, nfilters)
             When ``responses_in_cpu=True`` this is always a NumPy
@@ -502,6 +503,65 @@ class MotionEnergyPyramid(object):
             responses_in_cpu=responses_in_cpu)
 
         return output
+
+    def raw_project_stimulus_batched(self,
+                                     stimulus,
+                                     filters='all',
+                                     dtype='float32',
+                                     batch_size=128,
+                                     stimulus_batch_size=None,
+                                     frames_in_cpu=False,
+                                     responses_in_cpu=False):
+        '''Obtain quadrature-pair responses using batched operations.
+
+        Functionally equivalent to :meth:`raw_project_stimulus` but groups
+        unique spatial and temporal filters, crops each batch to its active
+        bounding box, and executes batched matrix multiplications and 1-D
+        cross-correlations.
+
+        Parameters
+        ----------
+        stimulus : array, (nimages, vdim, hdim) or (nimages, npixels)
+            The movie frames.
+        filters : optional, 'all' or list of dicts
+            By default compute the responses for all filters.
+            Otherwise, provide a list of filter definitions to use.
+        dtype : str
+            Output dtype.
+        batch_size : int
+            Number of unique spatial filters to process simultaneously.
+        stimulus_batch_size : int or None
+            Number of stimulus frames to process at a time. When ``None``
+            (default), all frames are processed together.
+        frames_in_cpu : bool, optional
+            When ``False`` (default), the entire stimulus is moved to the
+            active backend device before processing. When ``True``, only the
+            frames in each batch are copied to reduce VRAM use.
+        responses_in_cpu : bool, optional
+            When ``False`` (default), output arrays are allocated on the active
+            backend device. When ``True``, outputs are NumPy arrays on CPU.
+
+        Returns
+        -------
+        output_sin : array, (nimages, nfilters)
+        output_cos : array, (nimages, nfilters)
+        '''
+        if filters == 'all':
+            filters = self.filters
+
+        vdim, hdim = self.definition.stimulus_vhsize
+
+        return core.raw_project_stimulus_batched(
+            stimulus,
+            filters,
+            vhsize=(vdim, hdim),
+            dtype=dtype,
+            batch_size=batch_size,
+            stimulus_batch_size=stimulus_batch_size,
+            masklimit=self.mask_threshold,
+            frames_in_cpu=frames_in_cpu,
+            responses_in_cpu=responses_in_cpu,
+        )
 
     def raw_project_stimulus(self, stimulus, filters='all', dtype='float32'):
         '''Obtain responses to the stimulus from all filter quadrature-pairs.
