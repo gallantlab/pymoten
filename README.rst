@@ -111,7 +111,7 @@ for a complete walkthrough.
 .. |Codecov| image:: https://codecov.io/gh/gallantlab/pymoten/branch/main/graph/badge.svg
    :target: https://codecov.io/gh/gallantlab/pymoten
 
-.. |Zenodo| image:: https://zenodo.org/badge/240954590.svg
+.. |Zenodo| image:: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.13328756-blue
    :target: https://zenodo.org/badge/latestdoi/240954590
 
 
