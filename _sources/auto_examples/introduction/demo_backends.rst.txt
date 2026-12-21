@@ -337,8 +337,8 @@ a GPU gives on your own hardware.
 
  .. code-block:: none
 
-    numpy per-filter: 0.065s
-    numpy batched:    0.049s
+    numpy per-filter: 0.067s
+    numpy batched:    0.050s
 
 
 
@@ -351,7 +351,7 @@ a machine with a GPU you can directly compare CPU and GPU timings.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.562 seconds)
+   **Total running time of the script:** (0 minutes 0.580 seconds)
 
 
 .. _sphx_glr_download_auto_examples_introduction_demo_backends.py:
