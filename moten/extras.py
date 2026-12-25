@@ -37,9 +37,9 @@ def process_motion_energy_from_files(filenames,
 
         nframes, xtx = pixbypix_covariance_from_frames_generator(generator,
                                                                  batch_size=batch_size,
-                                                                 mask=mask)
+                                                                 dtype=dtype)
         XTX += xtx
-        NFRAMES = nframes
+        NFRAMES += nframes
     return NFRAMES, XTX
 
 
